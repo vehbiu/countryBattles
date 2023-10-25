@@ -2,17 +2,18 @@ package me.vehbi.countrybattles;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.store.Countries;
 import me.vehbi.countrybattles.util.FileUtil;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.File;
-import java.math.BigDecimal;
 import java.util.Objects;
 
 public class HelloController {
+    @FXML
+    private ListView<Country> countryList;
     @FXML
     private Label welcomeText;
 
@@ -29,11 +30,15 @@ public class HelloController {
             ));
         });
         System.out.println("[Init] Added " + Countries.getCountries().size() + " countries.");
+        display();
+    }
 
+    private void display() {
+        countryList.getItems().addAll(Countries.getCountries());
     }
 
     @FXML
     protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
     }
 }
+

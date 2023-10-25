@@ -11,6 +11,25 @@ public final class Country {
     public Country(String name, long budget) {
         this.name = name;
         this.budget = budget;
-        strength = null;
+        this.armySize = (int) (budget * 0.75 / 1000);
+        this.budget -= armySize * 1000L;
+        this.strength = Strength.getStrength(armySize);
+    }
+
+    public boolean willWinAgainst(Country other) {
+        return true;
+//        if ((strength > other.getStrength()) && (strength.ordinal() > other.getStrength().ordinal() + 1)) {
+//            return true;
+//        } else if ((strength < other.getStrength()) && (strength.ordinal() < other.getStrength().ordinal() - 1)) {
+//            return false;
+//        }
+    }
+
+    public String toString() {
+        return String.format("%s - $%s - %s personnel", name, budget, armySize);
+    }
+
+    public Strength getStrength() {
+        return strength;
     }
 }
