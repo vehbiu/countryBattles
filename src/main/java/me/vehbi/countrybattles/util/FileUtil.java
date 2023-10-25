@@ -1,0 +1,25 @@
+package me.vehbi.countrybattles.util;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+import org.json.JSONObject;
+
+
+public final class FileUtil {
+    public static String readFile(String path) {
+        File file = new File(path);
+        StringBuilder sb = new StringBuilder();
+        try (Scanner scanner = new Scanner(file)) {
+            while (scanner.hasNextLine()) {
+                sb.append(scanner.nextLine());
+            }
+        } catch (FileNotFoundException ignored) {
+        }
+        return sb.toString();
+    }
+
+    public static JSONObject readFileJson(String path) {
+        return new JSONObject(readFile(path));
+    }
+}
