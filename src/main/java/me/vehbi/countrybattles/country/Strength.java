@@ -1,9 +1,18 @@
 package me.vehbi.countrybattles.country;
 
 public enum Strength {
-    VERY_WEAK, WEAK, OKAY, STRONG, VERY_STRONG;
+    VERY_WEAK("Very Weak"), WEAK("Weak"), OKAY("Okay"), STRONG("Strong"), VERY_STRONG("Very Strong");
+    private final String text;
+    Strength(String text) {
+        this.text = text;
+    }
+
+    public String getText() {
+        return text;
+    }
 
     public static Strength getStrength(int armySize) {
+        System.out.println("Checking army size of " + armySize);
         if (armySize < 1000) {
             return VERY_WEAK;
         } else if (armySize < 10000) {

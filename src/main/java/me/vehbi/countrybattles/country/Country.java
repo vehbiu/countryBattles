@@ -1,10 +1,11 @@
 package me.vehbi.countrybattles.country;
 
 import me.vehbi.countrybattles.store.Countries;
+import me.vehbi.countrybattles.util.NumberUtil;
 
 public final class Country {
     private final String name;
-    private final Strength strength;
+//    private final Strength strength;
     private int armySize;
     private long budget;
 
@@ -13,7 +14,7 @@ public final class Country {
         this.budget = budget;
         this.armySize = (int) (budget * 0.75 / 1000);
         this.budget -= armySize * 1000L;
-        this.strength = Strength.getStrength(armySize);
+//        this.strength = Strength.getStrength(armySize);
     }
 
     public boolean willWinAgainst(Country other) {
@@ -26,10 +27,18 @@ public final class Country {
     }
 
     public String toString() {
-        return String.format("%s - $%s - %s personnel", name, budget, armySize);
+        return String.format("%s - $%s - %s personnel", name, NumberUtil.formatNumber(budget), NumberUtil.formatNumber(armySize));
     }
 
     public Strength getStrength() {
-        return strength;
+        return Strength.getStrength(armySize);
+    }
+
+    public int getArmySize() {
+        return armySize;
+    }
+
+    public long getBudget() {
+        return budget;
     }
 }

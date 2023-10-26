@@ -2,16 +2,96 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox alignment="CENTER" prefHeight="366.0" prefWidth="626.0" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/19" fx:controller="me.vehbi.countrybattles.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-
-    <Label fx:id="welcomeText" />
-    <Button onAction="#onHelloButtonClick" text="Hello!" />
-   <ListView fx:id="countryList" prefHeight="200.0" prefWidth="200.0" />
-</VBox>
+<AnchorPane xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.countrybattles.HelloController">
+   <children>
+      <AnchorPane fx:id="dragBar" layoutX="4.0" layoutY="-4.0" prefHeight="33.0" prefWidth="824.0" />
+      <TabPane fx:id="tabPane">
+         <tabs>
+            <Tab text="Pick Country">
+               <content>
+                  <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+                      <padding>
+                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                      </padding>
+                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select the Country that you will play as. Don't just pick the strongest country, pick a challenging fight!" />
+                     <ListView fx:id="countryList" prefHeight="387.0" prefWidth="601.0" />
+                      <Button onAction="#runPickCountry" text="Pick Country" />
+                     <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
+                        <font>
+                           <Font name="System Bold" size="12.0" />
+                        </font>
+                     </Text>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="Your Country">
+               <content>
+                  <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="See the stats of your country. To manage, check the other tabs!" />
+                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                           <children>
+                              <Circle fill="DODGERBLUE" layoutX="114.0" layoutY="101.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
+                              <Text layoutX="70.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Army Personnel" textAlignment="CENTER" wrappingWidth="87.13671875">
+                                 <font>
+                                    <Font name="Arial" size="18.0" />
+                                 </font>
+                              </Text>
+                              <Text fx:id="armyPersonnel" layoutX="10.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" textAlignment="CENTER" wrappingWidth="208.13671875">
+                                 <font>
+                                    <Font name="Arial" size="29.0" />
+                                 </font>
+                              </Text>
+                              <Circle fill="DODGERBLUE" layoutX="671.0" layoutY="101.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
+                              <Text layoutX="627.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Budget" textAlignment="CENTER" wrappingWidth="87.13671875">
+                                 <font>
+                                    <Font name="Arial" size="18.0" />
+                                 </font>
+                              </Text>
+                              <Text fx:id="armyBudget" layoutX="567.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" textAlignment="CENTER" wrappingWidth="208.13671875">
+                                 <font>
+                                    <Font name="Arial" size="29.0" />
+                                 </font>
+                              </Text>
+                              <Circle fill="DODGERBLUE" layoutX="395.0" layoutY="106.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
+                              <Text layoutX="351.0" layoutY="166.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Strength" textAlignment="CENTER" wrappingWidth="87.13671875">
+                                 <font>
+                                    <Font name="Arial" size="18.0" />
+                                 </font>
+                              </Text>
+                              <Text fx:id="armyStrength" layoutX="291.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Very Weak" textAlignment="CENTER" wrappingWidth="208.13671875">
+                                 <font>
+                                    <Font name="Arial" size="29.0" />
+                                 </font>
+                              </Text>
+                              <ProgressIndicator fx:id="armyStrengthProgress" layoutX="382.0" layoutY="14.0" prefHeight="400.0" prefWidth="241.0" progress="0.0" />
+                           </children>
+                        </AnchorPane>
+                        <ListView fx:id="countryList1" prefHeight="387.0" prefWidth="601.0" />
+                        <Button onAction="#runPickCountry" text="Pick Country" />
+                        <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>
