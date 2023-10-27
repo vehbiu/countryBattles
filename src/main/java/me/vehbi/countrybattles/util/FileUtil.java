@@ -3,6 +3,8 @@ package me.vehbi.countrybattles.util;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 
@@ -21,5 +23,8 @@ public final class FileUtil {
 
     public static JSONObject readFileJson(String path) {
         return new JSONObject(readFile(path));
+    }
+    public static JSONArray readAsJSONArray(String path) {
+        return new JSONArray(readFile(path));
     }
 }

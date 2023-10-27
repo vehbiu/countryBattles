@@ -12,7 +12,7 @@ public enum Strength {
     }
 
     public static Strength getStrength(int armySize) {
-        System.out.println("Checking army size of " + armySize);
+//        System.out.println("Checking army size of " + armySize);
         if (armySize < 1000) {
             return VERY_WEAK;
         } else if (armySize < 10000) {

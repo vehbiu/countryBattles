@@ -1,14 +1,13 @@
 package me.vehbi.countrybattles;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.ProgressIndicator;
-import javafx.scene.control.TabPane;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.country.Strength;
+import me.vehbi.countrybattles.shop.Shop;
+import me.vehbi.countrybattles.shop.ShopItem;
 import me.vehbi.countrybattles.store.Countries;
 import me.vehbi.countrybattles.util.FileUtil;
 import me.vehbi.countrybattles.util.NotifUtil;
@@ -19,6 +18,9 @@ import org.json.JSONObject;
 import java.util.Objects;
 
 public class HelloController {
+    public TextField purchaseQty;
+    public ListView<ShopItem> itemsList;
+    private String name;
     public Text armyBudget;
     public Text armyStrength;
     public ProgressIndicator armyStrengthProgress;
@@ -32,11 +34,10 @@ public class HelloController {
 
     @FXML
     private ListView<Country> countryList;
-    @FXML
-    private Label welcomeText;
 
     @FXML
     private void initialize() {
+        System.out.println("[Init] Initializing");
         dragBar.setOnMousePressed(mouseEvent -> {
             x = mouseEvent.getX();
             y = mouseEvent.getY();
@@ -49,14 +50,25 @@ public class HelloController {
 
 
         System.out.println("[Init] Getting country data");
-        JSONArray data = (JSONArray) FileUtil.readFileJson(Objects.requireNonNull(getClass().getResource("countries.json")).getFile()).get("data");
+        JSONArray data = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countries.json")).getFile());
         System.out.println("[Init] Adding countries");
         data.forEach(item -> {
             JSONObject yea = (JSONObject) item;
-            Countries.getCountries().add(new Country(
+            Countries.addCountry(new Country(
                     yea.getString("country"),
                     yea.getLong("militarySpendingByCountry_spending")
             ));
+        });
+        System.out.println("[Init] Getting military data");
+        JSONArray mil = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countriesmil.json")).getFile());
+        System.out.println("[Init] Adding military data");
+        mil.forEach(item -> {
+            JSONObject yea = (JSONObject) item;
+            Country country = Countries.getCountry(yea.getString("country"));
+            if (country == null) return;
+            if (!(yea.get("militarySizeByCountry_activeDuty") instanceof Integer)) return;
+
+            country.setArmySize(yea.getInt("militarySizeByCountry_activeDuty"));
         });
         System.out.println("[Init] Added " + Countries.getCountries().size() + " countries.");
         display();
@@ -70,7 +82,11 @@ public class HelloController {
         armyPersonnel.setText(NumberUtil.formatNumber(selectedCountry.getArmySize()));
         armyBudget.setText("$" + NumberUtil.formatNumber(selectedCountry.getBudget()));
         armyStrength.setText(selectedCountry.getStrength().getText());
-        armyStrengthProgress.setProgress((double) selectedCountry.getStrength().ordinal() / Strength.values().length - 1);
+        armyStrengthProgress.setProgress((selectedCountry.getStrength().ordinal() + 1D) / Strength.values().length);
+
+        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
+        
+        
     }
 
     @FXML
@@ -82,7 +98,8 @@ public class HelloController {
         }
         this.selectedCountry = selected;
         tabPane.getTabs().get(0).setDisable(true);
-        tabPane.getTabs().get(0).getContent().setDisable(true);
+        tabPane.getTabs().get(1).setText("Your country - " + selected.getName().toString());
+//        tabPane.getTabs().get(0).getContent().setDisable(true);
         tabPane.getSelectionModel().select(1);
         display();
 

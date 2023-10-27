@@ -1,19 +1,24 @@
 package me.vehbi.countrybattles.country;
 
-import me.vehbi.countrybattles.store.Countries;
 import me.vehbi.countrybattles.util.NumberUtil;
 
 public final class Country {
     private final String name;
-//    private final Strength strength;
     private int armySize;
     private long budget;
 
     public Country(String name, long budget) {
         this.name = name;
         this.budget = budget;
-        this.armySize = (int) (budget * 0.75 / 1000);
-        this.budget -= armySize * 1000L;
+//        this.armySize = (int) (budget * 0.75 / 10_000);
+//        this.budget -= armySize * 10_000L;
+//        this.strength = Strength.getStrength(armySize);
+    }
+
+    public Country(String name, long budget, int armySize) {
+        this.name = name;
+        this.budget = budget;
+        this.armySize = armySize;
 //        this.strength = Strength.getStrength(armySize);
     }
 
@@ -38,7 +43,19 @@ public final class Country {
         return armySize;
     }
 
+    public void setArmySize(int armySize) {
+        this.armySize = armySize;
+    }
+
     public long getBudget() {
         return budget;
+    }
+
+    public Object getName() {
+        return name;
+    }
+
+    public void setBudget(long l) {
+        this.budget = l;
     }
 }
