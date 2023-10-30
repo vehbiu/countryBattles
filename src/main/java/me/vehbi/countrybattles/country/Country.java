@@ -1,11 +1,15 @@
 package me.vehbi.countrybattles.country;
 
+import me.vehbi.countrybattles.powerup.PowerUp;
 import me.vehbi.countrybattles.util.NumberUtil;
+
+import java.util.ArrayList;
 
 public final class Country {
     private final String name;
     private int armySize;
     private long budget;
+    private final ArrayList<PowerUp> powerUps = new ArrayList<>();
 
     public Country(String name, long budget) {
         this.name = name;
@@ -57,5 +61,13 @@ public final class Country {
 
     public void setBudget(long l) {
         this.budget = l;
+    }
+
+    public ArrayList<PowerUp> getPowerUps() {
+        return powerUps;
+    }
+
+    public void addPowerUp(PowerUp powerUp) {
+        powerUps.add(powerUp);
     }
 }

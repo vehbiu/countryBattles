@@ -5,18 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/Shop.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/ShopItem.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/Soldier.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/PowerUp.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/RandomDamage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/RDamage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Strength.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Strength.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/store/Countries.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/store/Countries.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/FileUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/FileUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/NotifUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/NotifUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/countries.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/countries.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/Shop.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,13 +55,18 @@
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
-    "project.structure.last.edited": "Libraries",
+    "project.structure.last.edited": "Problems",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.43645084",
-    "settings.editor.selected.configurable": "settings.json.schema",
+    "settings.editor.selected.configurable": "debugger.hotswap",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="me.vehbi.countrybattles" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="HelloApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="me.vehbi.countrybattles.HelloApplication" />
@@ -98,6 +99,8 @@
       <workItem from="1698249468008" duration="3109000" />
       <workItem from="1698335955961" duration="2925000" />
       <workItem from="1698422362314" duration="2957000" />
+      <workItem from="1698681553999" duration="35000" />
+      <workItem from="1698681599191" duration="2848000" />
     </task>
     <servers />
   </component>

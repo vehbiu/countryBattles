@@ -20,7 +20,7 @@ import java.util.Objects;
 public class HelloController {
     public TextField purchaseQty;
     public ListView<ShopItem> itemsList;
-    private String name;
+//    private String name;
     public Text armyBudget;
     public Text armyStrength;
     public ProgressIndicator armyStrengthProgress;
@@ -28,7 +28,6 @@ public class HelloController {
     private Text armyPersonnel;
     @FXML
     private TabPane tabPane;
-    private double x, y = 0;
     public AnchorPane dragBar;
     private Country selectedCountry;
 
@@ -38,15 +37,11 @@ public class HelloController {
     @FXML
     private void initialize() {
         System.out.println("[Init] Initializing");
-        dragBar.setOnMousePressed(mouseEvent -> {
-            x = mouseEvent.getX();
-            y = mouseEvent.getY();
-        });
 
-        dragBar.setOnMouseDragged(mouseEvent -> {
-            HelloApplication.stage.setX(mouseEvent.getScreenX() - x);
-            HelloApplication.stage.setY(mouseEvent.getScreenY() - y);
-        });
+        System.out.println("[Init] Disabling tabs");
+        tabPane.getTabs().forEach(tab -> tab.setDisable(true));
+        tabPane.getTabs().get(0).setDisable(false);
+
 
 
         System.out.println("[Init] Getting country data");
@@ -93,10 +88,12 @@ public class HelloController {
     private void runPickCountry() {
         Country selected = countryList.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            NotifUtil.showError("You have not selected a Country!");
+            NotifUtil.showError("You have not selected a Country! test");
             return;
         }
+        if (!NotifUtil.showConfirm("Are you sure you want to pick " + selected.getName().toString() + "?")) return;
         this.selectedCountry = selected;
+        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
         tabPane.getTabs().get(0).setDisable(true);
         tabPane.getTabs().get(1).setText("Your country - " + selected.getName().toString());
 //        tabPane.getTabs().get(0).getContent().setDisable(true);

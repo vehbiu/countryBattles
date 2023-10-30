@@ -17,9 +17,9 @@ public class HelloApplication extends Application {
 
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        stage.initStyle(javafx.stage.StageStyle.UNDECORATED);
-        scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
-
+//        stage.initStyle(javafx.stage.StageStyle.UNDECORATED);
+//        scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
+          stage.setTitle("Country Battles");
         stage.setScene(scene);
         stage.show();
     }

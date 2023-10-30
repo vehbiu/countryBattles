@@ -14,108 +14,105 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane style="-fx-border-radius: 50; -fx-background-radius: 50; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.countrybattles.HelloController">
-   <children>
-      <AnchorPane fx:id="dragBar" layoutX="4.0" layoutY="-4.0" prefHeight="33.0" prefWidth="824.0" />
-      <TabPane fx:id="tabPane" blendMode="SRC_ATOP">
-         <tabs>
-            <Tab text="Pick Country">
-               <content>
-                  <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
-                      <padding>
-                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                      </padding>
-                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select the Country that you will play as. Don't just pick the strongest country, pick a challenging fight!" />
-                     <ListView fx:id="countryList" prefHeight="387.0" prefWidth="601.0" />
-                      <Button onAction="#runPickCountry" text="Pick Country" />
-                     <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
-                        <font>
-                           <Font name="System Bold" size="12.0" />
-                        </font>
-                     </Text>
-                  </VBox>
-               </content>
-            </Tab>
-            <Tab text="Your Country">
-               <content>
-                  <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
-                     <padding>
-                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                     </padding>
+<TabPane fx:id="tabPane" blendMode="SRC_ATOP" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1">
+   <tabs>
+      <Tab text="Pick Country">
+         <content>
+            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select the Country that you will play as. Don't just pick the strongest country, pick a challenging fight!" />
+                  <ListView fx:id="countryList" prefHeight="387.0" prefWidth="601.0" />
+                  <Button onAction="#runPickCountry" text="Pick Country" />
+                  <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Text>
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab text="Your Country">
+         <content>
+            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="See the stats of your country. To manage, check the other tabs!" />
+                  <AnchorPane prefHeight="200.0" prefWidth="200.0">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="See the stats of your country. To manage, check the other tabs!" />
-                        <AnchorPane prefHeight="200.0" prefWidth="200.0">
-                           <children>
-                              <Circle fill="DODGERBLUE" layoutX="114.0" layoutY="101.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
-                              <Text layoutX="70.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Army Personnel" textAlignment="CENTER" wrappingWidth="87.13671875">
-                                 <font>
-                                    <Font name="Arial" size="18.0" />
-                                 </font>
-                              </Text>
-                              <Text fx:id="armyPersonnel" layoutX="10.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" textAlignment="CENTER" wrappingWidth="208.13671875">
-                                 <font>
-                                    <Font name="Arial" size="29.0" />
-                                 </font>
-                              </Text>
-                              <Circle fill="DODGERBLUE" layoutX="671.0" layoutY="101.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
-                              <Text layoutX="627.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Budget" textAlignment="CENTER" wrappingWidth="87.13671875">
-                                 <font>
-                                    <Font name="Arial" size="18.0" />
-                                 </font>
-                              </Text>
-                              <Text fx:id="armyBudget" layoutX="567.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" textAlignment="CENTER" wrappingWidth="208.13671875">
-                                 <font>
-                                    <Font name="Arial" size="29.0" />
-                                 </font>
-                              </Text>
-                              <Circle fill="DODGERBLUE" layoutX="395.0" layoutY="106.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
-                              <Text layoutX="351.0" layoutY="166.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Strength" textAlignment="CENTER" wrappingWidth="87.13671875">
-                                 <font>
-                                    <Font name="Arial" size="18.0" />
-                                 </font>
-                              </Text>
-                              <Text fx:id="armyStrength" layoutX="291.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Very Weak" textAlignment="CENTER" wrappingWidth="208.13671875">
-                                 <font>
-                                    <Font name="Arial" size="29.0" />
-                                 </font>
-                              </Text>
-                              <ProgressIndicator fx:id="armyStrengthProgress" layoutX="382.0" layoutY="14.0" prefHeight="400.0" prefWidth="241.0" progress="0.0" />
-                           </children>
-                        </AnchorPane>
-                        <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
+                        <Circle fill="DODGERBLUE" layoutX="114.0" layoutY="101.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
+                        <Text layoutX="70.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Army Personnel" textAlignment="CENTER" wrappingWidth="87.13671875">
                            <font>
-                              <Font name="System Bold" size="12.0" />
+                              <Font name="Arial" size="18.0" />
                            </font>
                         </Text>
-                     </children>
-                  </VBox>
-               </content>
-            </Tab>
-            <Tab text="Shop">
-               <content>
-                  <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
-                     <padding>
-                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                     </padding>
-                     <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Purchase Items">
+                        <Text fx:id="armyPersonnel" layoutX="10.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" textAlignment="CENTER" wrappingWidth="208.13671875">
                            <font>
-                              <Font name="System Bold" size="16.0" />
+                              <Font name="Arial" size="29.0" />
                            </font>
                         </Text>
-                        <ListView fx:id="itemsList" prefHeight="200.0" prefWidth="800.0" />
-                        <Group>
-                           <children>
-                              <Button mnemonicParsing="false" prefWidth="116.0" text="Execute Purchase" />
-                              <TextField fx:id="purchaseQty" layoutX="-54.0" prefHeight="25.0" prefWidth="53.0" promptText="quant." text="1" />
-                           </children>
-                        </Group>
-                        <Text fill="#000000ac" strokeType="OUTSIDE" strokeWidth="0.0" text="TIP: Check here often to see what you can improve!" />
+                        <Circle fill="DODGERBLUE" layoutX="671.0" layoutY="101.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
+                        <Text layoutX="627.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Budget" textAlignment="CENTER" wrappingWidth="87.13671875">
+                           <font>
+                              <Font name="Arial" size="18.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="armyBudget" layoutX="567.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="\$0" textAlignment="CENTER" wrappingWidth="208.13671875">
+                           <font>
+                              <Font name="Arial" size="29.0" />
+                           </font>
+                        </Text>
+                        <Circle fill="DODGERBLUE" layoutX="395.0" layoutY="106.0" radius="100.0" stroke="BLACK" strokeType="INSIDE" />
+                        <Text layoutX="351.0" layoutY="166.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Strength" textAlignment="CENTER" wrappingWidth="87.13671875">
+                           <font>
+                              <Font name="Arial" size="18.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="armyStrength" layoutX="291.0" layoutY="115.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Very Weak" textAlignment="CENTER" wrappingWidth="208.13671875">
+                           <font>
+                              <Font name="Arial" size="29.0" />
+                           </font>
+                        </Text>
+                        <ProgressIndicator fx:id="armyStrengthProgress" layoutX="382.0" layoutY="14.0" prefHeight="400.0" prefWidth="241.0" progress="0.0" />
                      </children>
-                  </VBox>
-               </content>
-            </Tab>
-         </tabs>
-      </TabPane>
-   </children>
-</AnchorPane>
+                  </AnchorPane>
+                  <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Text>
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab text="Shop">
+         <content>
+            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Purchase Items">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <ListView fx:id="itemsList" prefHeight="200.0" prefWidth="800.0" />
+                  <Group>
+                     <children>
+                        <Button mnemonicParsing="false" prefWidth="116.0" text="Execute Purchase" />
+                        <TextField fx:id="purchaseQty" layoutX="-54.0" prefHeight="25.0" prefWidth="53.0" promptText="quant." text="1" />
+                     </children>
+                  </Group>
+                  <Text fill="#000000ac" strokeType="OUTSIDE" strokeWidth="0.0" text="TIP: Check here often to see what you can improve!" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+   </tabs>
+</TabPane>
