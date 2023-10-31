@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<TabPane fx:id="tabPane" blendMode="SRC_ATOP" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1">
+<TabPane fx:id="tabPane" blendMode="SRC_ATOP" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.countrybattles.HelloController">
    <tabs>
       <Tab text="Pick Country">
          <content>
@@ -110,6 +110,28 @@
                      </children>
                   </Group>
                   <Text fill="#000000ac" strokeType="OUTSIDE" strokeWidth="0.0" text="TIP: Check here often to see what you can improve!" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab text="Options">
+         <content>
+            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Options">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <Group>
+                     <children>
+                        <Button mnemonicParsing="false" onMouseClicked="#runSaveGameState" prefWidth="116.0" text="Save Game State" />
+                        <TextField fx:id="purchaseQty1" layoutX="-54.0" prefHeight="25.0" prefWidth="53.0" promptText="quant." text="1" />
+                     </children>
+                  </Group>
                </children>
             </VBox>
          </content>

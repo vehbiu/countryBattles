@@ -9,6 +9,9 @@ import org.json.JSONObject;
 
 
 public final class FileUtil {
+    public static boolean fileExists(String path) {
+        return new File(path).exists();
+    }
     public static String readFile(String path) {
         File file = new File(path);
         StringBuilder sb = new StringBuilder();
@@ -27,4 +30,6 @@ public final class FileUtil {
     public static JSONArray readAsJSONArray(String path) {
         return new JSONArray(readFile(path));
     }
+
+
 }

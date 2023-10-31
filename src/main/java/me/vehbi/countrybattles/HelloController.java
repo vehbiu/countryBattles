@@ -2,6 +2,7 @@ package me.vehbi.countrybattles;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import me.vehbi.countrybattles.country.Country;
@@ -12,6 +13,7 @@ import me.vehbi.countrybattles.store.Countries;
 import me.vehbi.countrybattles.util.FileUtil;
 import me.vehbi.countrybattles.util.NotifUtil;
 import me.vehbi.countrybattles.util.NumberUtil;
+import me.vehbi.countrybattles.util.state.GameState;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -33,9 +35,23 @@ public class HelloController {
 
     @FXML
     private ListView<Country> countryList;
+    private final static String STATE_FILE = "src/resources/state.json";
+
+
+    private void loadSavedState() {
+
+    }
+    private void saveGameState() {
+
+    }
 
     @FXML
     private void initialize() {
+        if (FileUtil.fileExists(STATE_FILE) && NotifUtil.showConfirm("Do you want to load your saved game?")) {
+            loadSavedState();
+            return;
+        }
+
         System.out.println("[Init] Initializing");
 
         System.out.println("[Init] Disabling tabs");
@@ -99,6 +115,12 @@ public class HelloController {
 //        tabPane.getTabs().get(0).getContent().setDisable(true);
         tabPane.getSelectionModel().select(1);
         display();
+
+    }
+
+    public void runSaveGameState(MouseEvent mouseEvent) {
+        GameState gameState = new GameState(selectedCountry, Countries.getCountries());
+        System.out.println(gameState.toJSON().toString());
 
     }
 }
