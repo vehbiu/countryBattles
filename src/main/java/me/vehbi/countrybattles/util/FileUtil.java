@@ -2,6 +2,7 @@ package me.vehbi.countrybattles.util;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.util.Scanner;
 
 import org.json.JSONArray;
@@ -31,5 +32,20 @@ public final class FileUtil {
         return new JSONArray(readFile(path));
     }
 
+    public static void writeFile(String path, String content) {
+        try {
+            File file = new File(path);
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+            FileWriter writer = new FileWriter(path);
+            writer.write(content);
+            writer.close();
+        } catch (Exception ignored) {}
+    }
+
+    public static void writeFile(String path, JSONObject content) {
+        writeFile(path, content.toString());
+    }
 
 }

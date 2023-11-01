@@ -2,6 +2,7 @@ package me.vehbi.countrybattles.country;
 
 import me.vehbi.countrybattles.powerup.PowerUp;
 import me.vehbi.countrybattles.util.NumberUtil;
+import org.json.JSONArray;
 
 import java.util.ArrayList;
 
@@ -70,4 +71,5 @@ public final class Country {
     public void addPowerUp(PowerUp powerUp) {
         powerUps.add(powerUp);
     }
+
 }

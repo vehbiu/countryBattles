@@ -5,11 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/state/GameState.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/state.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/PowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/PowerUp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/RandomDamage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/RandomDamage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/ShopItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/ShopItem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/RDamage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/RDamage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/Soldier.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/Soldier.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/FileUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/FileUtil.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" afterDir="false" />
     </list>
@@ -101,6 +103,7 @@
       <workItem from="1698681553999" duration="35000" />
       <workItem from="1698681599191" duration="2906000" />
       <workItem from="1698767919629" duration="2763000" />
+      <workItem from="1698854366287" duration="2692000" />
     </task>
     <servers />
   </component>

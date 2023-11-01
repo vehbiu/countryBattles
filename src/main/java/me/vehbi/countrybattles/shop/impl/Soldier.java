@@ -5,11 +5,12 @@ import me.vehbi.countrybattles.shop.ShopItem;
 
 public class Soldier extends ShopItem {
     public Soldier() {
-        super("1x Soldier", 10_000);
+        super("Soldier", 10_000);
     }
 
     @Override
-    protected void execute(Country country) {
+    public void execute(Country country) {
         country.setArmySize(country.getArmySize() + 1);
+        System.out.println("Soldier added to " + country.getName() + "!");
     }
 }

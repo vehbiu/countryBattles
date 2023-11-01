@@ -2,8 +2,6 @@ package me.vehbi.countrybattles;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.country.Strength;
@@ -20,46 +18,50 @@ import org.json.JSONObject;
 import java.util.Objects;
 
 public class HelloController {
-    public TextField purchaseQty;
-    public ListView<ShopItem> itemsList;
-//    private String name;
-    public Text armyBudget;
-    public Text armyStrength;
-    public ProgressIndicator armyStrengthProgress;
+    @FXML
+    private Text armyBudget;
+    @FXML
+    private Text armyStrength;
+    @FXML
+    private ProgressIndicator armyStrengthProgress;
     @FXML
     private Text armyPersonnel;
     @FXML
     private TabPane tabPane;
-    public AnchorPane dragBar;
-    private Country selectedCountry;
-
     @FXML
     private ListView<Country> countryList;
-    private final static String STATE_FILE = "src/resources/state.json";
+    @FXML
+    private TextField purchaseQty;
+    @FXML
+    private ListView<ShopItem> itemsList;
+    private Country selectedCountry;
+    private final static String STATE_FILE = "src/main/resources/state.json";
 
 
     private void loadSavedState() {
-
-    }
-    private void saveGameState() {
+        JSONObject data = FileUtil.readFileJson(STATE_FILE);
+        String selectedCountry = data.getString("selected");
+        JSONArray countries = data.getJSONArray("countries");
+        countries.forEach(c -> {
+            JSONObject country = (JSONObject) c;
+            Country cCountry = Countries.getCountry(country.getString("name"));
+            if (cCountry == null) return;
+            cCountry.setArmySize(country.getInt("armySize"));
+            cCountry.setBudget(country.getLong("budget"));
+//            cCountry.setPowerUps(country.getJSONArray("powerups"));
+        });
+        this.selectedCountry = Countries.getCountry(selectedCountry);
+        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+        tabPane.getTabs().get(0).setDisable(true);
+        tabPane.getTabs().get(1).setText("Your country - " + selectedCountry);
+        tabPane.getSelectionModel().select(1);
+        display();
 
     }
 
     @FXML
     private void initialize() {
-        if (FileUtil.fileExists(STATE_FILE) && NotifUtil.showConfirm("Do you want to load your saved game?")) {
-            loadSavedState();
-            return;
-        }
-
         System.out.println("[Init] Initializing");
-
-        System.out.println("[Init] Disabling tabs");
-        tabPane.getTabs().forEach(tab -> tab.setDisable(true));
-        tabPane.getTabs().get(0).setDisable(false);
-
-
-
         System.out.println("[Init] Getting country data");
         JSONArray data = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countries.json")).getFile());
         System.out.println("[Init] Adding countries");
@@ -70,6 +72,7 @@ public class HelloController {
                     yea.getLong("militarySpendingByCountry_spending")
             ));
         });
+
         System.out.println("[Init] Getting military data");
         JSONArray mil = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countriesmil.json")).getFile());
         System.out.println("[Init] Adding military data");
@@ -82,6 +85,17 @@ public class HelloController {
             country.setArmySize(yea.getInt("militarySizeByCountry_activeDuty"));
         });
         System.out.println("[Init] Added " + Countries.getCountries().size() + " countries.");
+
+        /* Load saved state */
+        if (FileUtil.fileExists(STATE_FILE) && NotifUtil.showConfirm("Do you want to load your saved game?")) {
+            loadSavedState();
+            return;
+        }
+
+        System.out.println("[Init] Disabling tabs");
+        tabPane.getTabs().forEach(tab -> tab.setDisable(true));
+        tabPane.getTabs().get(0).setDisable(false);
+
         display();
     }
 
@@ -95,9 +109,20 @@ public class HelloController {
         armyStrength.setText(selectedCountry.getStrength().getText());
         armyStrengthProgress.setProgress((selectedCountry.getStrength().ordinal() + 1D) / Strength.values().length);
 
-        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
-        
-        
+//        Could just use the listView for storage
+        boolean isItemsSame = itemsList.getItems().size() == Shop.getItems().size();
+        if (isItemsSame) {
+            System.out.println("same");
+            itemsList.refresh();
+        } else {
+            System.out.println("not same");
+            itemsList.getItems().clear();
+//            Shop.getItems().addAll(Shop.getItems());
+            Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
+        }
+//        itemsList.getItems().clear();
+//        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
+
     }
 
     @FXML
@@ -118,10 +143,41 @@ public class HelloController {
 
     }
 
-    public void runSaveGameState(MouseEvent mouseEvent) {
+    @FXML
+    private void runSaveGameState() {
         GameState gameState = new GameState(selectedCountry, Countries.getCountries());
-        System.out.println(gameState.toJSON().toString());
+        FileUtil.writeFile(STATE_FILE, gameState.toJSON());
+        System.out.println("OK wrote to file");
+    }
 
+    @FXML
+    private void runExecutePurchase() {
+        ShopItem item = itemsList.getSelectionModel().getSelectedItem();
+        if (item == null) {
+            NotifUtil.showError("You have not selected an item!");
+            return;
+        }
+        int qty;
+        try {
+            qty = Integer.parseInt(purchaseQty.getText());
+        } catch (Exception e) {
+            NotifUtil.showError("You have not entered a valid quantity!");
+            return;
+        }
+        if (qty < 1) {
+            NotifUtil.showError("You have not entered a valid quantity!");
+            return;
+        }
+        if (selectedCountry.getBudget() < (item.getPrice() * qty)) {
+            NotifUtil.showError("You do not have enough money to purchase this item!");
+            return;
+        }
+        selectedCountry.setBudget(selectedCountry.getBudget() - (item.getPrice() * qty));
+        for (int i = 0; i < qty; i++) {
+            item.execute(selectedCountry);
+//            selectedCountry.getPowerUps().add(item.getPowerUp());
+        }
+        NotifUtil.showInfo("You have purchased " + qty + "x " + item.getName() + "s!");
+        display();
     }
 }
-

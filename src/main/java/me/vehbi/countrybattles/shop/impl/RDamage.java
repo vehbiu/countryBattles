@@ -10,7 +10,7 @@ public class RDamage extends ShopItem {
     }
 
     @Override
-    protected void execute(Country country) {
+    public void execute(Country country) {
         country.addPowerUp(new RandomDamage());
     }
 }

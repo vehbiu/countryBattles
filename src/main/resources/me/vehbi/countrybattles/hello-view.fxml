@@ -105,7 +105,7 @@
                   <ListView fx:id="itemsList" prefHeight="200.0" prefWidth="800.0" />
                   <Group>
                      <children>
-                        <Button mnemonicParsing="false" prefWidth="116.0" text="Execute Purchase" />
+                        <Button mnemonicParsing="false" onMouseClicked="#runExecutePurchase" prefWidth="116.0" text="Execute Purchase" />
                         <TextField fx:id="purchaseQty" layoutX="-54.0" prefHeight="25.0" prefWidth="53.0" promptText="quant." text="1" />
                      </children>
                   </Group>

@@ -27,7 +27,7 @@ public abstract class ShopItem {
         }
     }
 
-    protected abstract void execute(Country country);
+    public abstract void execute(Country country);
 
     public String toString() {
         return String.format("%s - $%s", name, price);
