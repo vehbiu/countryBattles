@@ -11,6 +11,6 @@ public class Soldier extends ShopItem {
     @Override
     public void execute(Country country) {
         country.setArmySize(country.getArmySize() + 1);
-        System.out.println("Soldier added to " + country.getName() + "!");
+//        System.out.println("Soldier added to " + country.getName() + "!");
     }
 }

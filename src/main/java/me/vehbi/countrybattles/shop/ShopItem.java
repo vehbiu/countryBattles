@@ -1,6 +1,7 @@
 package me.vehbi.countrybattles.shop;
 
 import me.vehbi.countrybattles.country.Country;
+import me.vehbi.countrybattles.util.NumberUtil;
 
 public abstract class ShopItem {
     private final String name;
@@ -30,6 +31,6 @@ public abstract class ShopItem {
     public abstract void execute(Country country);
 
     public String toString() {
-        return String.format("%s - $%s", name, price);
+        return String.format("%s - $%s ($%s)", name, NumberUtil.formatNumber(price), price);
     }
 }
