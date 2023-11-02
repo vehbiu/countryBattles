@@ -31,6 +31,6 @@ public abstract class ShopItem {
     public abstract void execute(Country country);
 
     public String toString() {
-        return String.format("%s - $%s ($%s)", name, NumberUtil.formatNumber(price), price);
+        return String.format("%s - $%s ($%s)", name, NumberUtil.formatNumber(price), NumberUtil.withCommas(price));
     }
 }

@@ -2,20 +2,27 @@ package me.vehbi.countrybattles.util;
 import javax.swing.JOptionPane;
 
 public final class NotifUtil {
+    public static void showMsgDialog(String message, String title, int messageType) {
+        new Thread(() -> JOptionPane.showMessageDialog(null, message, title, messageType)).start();
+    }
     public static void showError(String message) {
-        JOptionPane.showMessageDialog(null, message, "Error", JOptionPane.ERROR_MESSAGE);
+        showMsgDialog(message, "Error", JOptionPane.ERROR_MESSAGE);
+//        JOptionPane.showMessageDialog(null, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
     public static void showInfo(String message) {
-        JOptionPane.showMessageDialog(null, message, "Info", JOptionPane.INFORMATION_MESSAGE);
+        showMsgDialog(message, "Info", JOptionPane.INFORMATION_MESSAGE);
+//        JOptionPane.showMessageDialog(null, message, "Info", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public static void showWarning(String message) {
-        JOptionPane.showMessageDialog(null, message, "Warning", JOptionPane.WARNING_MESSAGE);
+        showMsgDialog(message, "Warning", JOptionPane.WARNING_MESSAGE);
+//        JOptionPane.showMessageDialog(null, message, "Warning", JOptionPane.WARNING_MESSAGE);
     }
 
     public static void showSuccess(String message) {
-        JOptionPane.showMessageDialog(null, message, "Success", JOptionPane.PLAIN_MESSAGE);
+        showMsgDialog(message, "Success", JOptionPane.PLAIN_MESSAGE);
+//        JOptionPane.showMessageDialog(null, message, "Success", JOptionPane.PLAIN_MESSAGE);
     }
 
     public static boolean showConfirm(String message) {

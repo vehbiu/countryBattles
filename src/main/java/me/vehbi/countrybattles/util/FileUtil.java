@@ -3,6 +3,7 @@ package me.vehbi.countrybattles.util;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Scanner;
 
 import org.json.JSONArray;
@@ -36,7 +37,8 @@ public final class FileUtil {
         try {
             File file = new File(path);
             if (!file.exists()) {
-                file.createNewFile();
+                boolean success = file.createNewFile();
+                if (!success) throw new IOException("Unable to create file");
             }
             FileWriter writer = new FileWriter(path);
             writer.write(content);

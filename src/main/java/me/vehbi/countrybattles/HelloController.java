@@ -2,6 +2,7 @@ package me.vehbi.countrybattles;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
 import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.country.Strength;
@@ -19,6 +20,10 @@ import java.util.Objects;
 
 public class HelloController {
     @FXML
+    private Tab currFightTab;
+    @FXML
+    private ListView<Country> fightableCountriesList;
+    @FXML
     private Text armyBudget;
     @FXML
     private Text armyStrength;
@@ -35,9 +40,11 @@ public class HelloController {
     @FXML
     private ListView<ShopItem> itemsList;
     private Country selectedCountry;
+    private Country fightingAgainst;
     private final static String STATE_FILE = "src/main/resources/state.json";
 
 
+    @FXML
     private void loadSavedState() {
         JSONObject data = FileUtil.readFileJson(STATE_FILE);
         String selectedCountry = data.getString("selected");
@@ -51,16 +58,25 @@ public class HelloController {
 //            cCountry.setPowerUps(country.getJSONArray("powerups"));
         });
         this.selectedCountry = Countries.getCountry(selectedCountry);
-        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
-        tabPane.getTabs().get(0).setDisable(true);
-        tabPane.getTabs().get(1).setText("Your country - " + selectedCountry);
-        tabPane.getSelectionModel().select(1);
+//        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+//        tabPane.getTabs().get(0).setDisable(true);
+//        tabPane.getTabs().get(1).setText("Your country - " + selectedCountry);
+//        tabPane.getSelectionModel().select(1);
+//        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+        if (tabPane.getTabs().get(0).getText().toLowerCase().contains("pick")) {
+            tabPane.getTabs().remove(0);
+            tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+        }
+        currFightTab.setDisable(true);
+        tabPane.getTabs().get(0).setText("Your country - " + selectedCountry);
+        NotifUtil.showInfo("Loaded saved game!");
         display();
-
     }
 
     @FXML
     private void initialize() {
+        currFightTab.setDisable(true);
+//        tabPane.getTabs().remove(tabPane.getTabs().size() - 1);
         System.out.println("[Init] Initializing");
         System.out.println("[Init] Getting country data");
         JSONArray data = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countries.json")).getFile());
@@ -120,6 +136,10 @@ public class HelloController {
 //            Shop.getItems().addAll(Shop.getItems());
             Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
         }
+
+        Countries.getCountries().forEach(country -> {
+            if (!Objects.equals(country, selectedCountry)) fightableCountriesList.getItems().add(country);
+        });
 //        itemsList.getItems().clear();
 //        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
 
@@ -134,11 +154,14 @@ public class HelloController {
         }
         if (!NotifUtil.showConfirm("Are you sure you want to pick " + selected.getName().toString() + "?")) return;
         this.selectedCountry = selected;
+//        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+//        tabPane.getTabs().get(0).setDisable(true);
+//        tabPane.getTabs().get(1).setText("Your country - " + selected.getName().toString());
+        tabPane.getTabs().remove(0);
         tabPane.getTabs().forEach(tab -> tab.setDisable(false));
-        tabPane.getTabs().get(0).setDisable(true);
-        tabPane.getTabs().get(1).setText("Your country - " + selected.getName().toString());
+        tabPane.getTabs().get(0).setText("Your country - " + selected.getName());
 //        tabPane.getTabs().get(0).getContent().setDisable(true);
-        tabPane.getSelectionModel().select(1);
+        tabPane.getSelectionModel().select(0);
         display();
 
     }
@@ -148,6 +171,7 @@ public class HelloController {
         GameState gameState = new GameState(selectedCountry, Countries.getCountries());
         FileUtil.writeFile(STATE_FILE, gameState.toJSON());
         System.out.println("OK wrote to file");
+        NotifUtil.showSuccess("Saved Game State!");
     }
 
     @FXML
@@ -175,9 +199,23 @@ public class HelloController {
         selectedCountry.setBudget(selectedCountry.getBudget() - (item.getPrice() * qty));
         for (int i = 0; i < qty; i++) {
             item.execute(selectedCountry);
-//            selectedCountry.getPowerUps().add(item.getPowerUp());
         }
         NotifUtil.showInfo("You have purchased " + qty + "x " + item.getName() + "s!");
         display();
+    }
+
+    public void runStartFight() {
+        fightingAgainst = fightableCountriesList.getSelectionModel().getSelectedItem();
+        if (fightingAgainst == null) {
+            NotifUtil.showError("You have not selected a country to fight against!");
+            return;
+        }
+        if (!NotifUtil.showConfirm("Are you sure you want to fight against " + fightingAgainst.getName() + "?")) return;
+        tabPane.getTabs().forEach(tab -> tab.setDisable(true));
+        currFightTab.setDisable(false);
+//        tabPane.getTabs().add(currFightTab);
+        tabPane.getSelectionModel().select(currFightTab);
+
+
     }
 }

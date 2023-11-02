@@ -12,4 +12,8 @@ public final class NumberUtil {
             return String.format("%.2fb", number / 1000000000.0);
         }
     }
+
+    public static String withCommas(long number) {
+        return String.format("%,d", number);
+    }
 }

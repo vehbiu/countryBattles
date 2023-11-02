@@ -114,6 +114,29 @@
             </VBox>
          </content>
       </Tab>
+      <Tab text="Fight">
+         <content>
+            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Fight">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <ListView fx:id="fightableCountriesList" prefHeight="200.0" prefWidth="200.0" />
+                  <Group>
+                     <children>
+                        <Button mnemonicParsing="false" onMouseClicked="#runStartFight" prefWidth="116.0" text="Start Fight" />
+                     </children>
+                  </Group>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Please select a country to battle with!" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
       <Tab text="Options">
          <content>
             <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
@@ -129,9 +152,33 @@
                   <Group>
                      <children>
                         <Button mnemonicParsing="false" onMouseClicked="#runSaveGameState" prefWidth="116.0" text="Save Game State" />
-                        <TextField fx:id="purchaseQty1" layoutX="-54.0" prefHeight="25.0" prefWidth="53.0" promptText="quant." text="1" />
+                        <Button layoutX="-112.0" mnemonicParsing="false" onMouseClicked="#loadSavedState" prefWidth="116.0" text="Load Last Saved " />
                      </children>
                   </Group>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Messed up? Click &quot;Load Last Saved&quot; to load your last saved Game State" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab fx:id="currFightTab" text="Current Fight">
+         <content>
+            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="CurrenT FighT!">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <ListView fx:id="fightableCountriesList1" prefHeight="200.0" prefWidth="200.0" />
+                  <Group>
+                     <children>
+                        <Button mnemonicParsing="false" onMouseClicked="#runStartFight" prefWidth="116.0" text="Start Fight" />
+                     </children>
+                  </Group>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="sfdasdfa sdf asdflsdfjlksjlkf skaldj fklasdfj lzyxwvutsrqponmlkjihgfedcba" />
                </children>
             </VBox>
          </content>
