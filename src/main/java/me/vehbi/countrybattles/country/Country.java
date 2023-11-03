@@ -10,7 +10,8 @@ public final class Country {
     private final String name;
     private int armySize;
     private long budget;
-    private final ArrayList<PowerUp> powerUps = new ArrayList<>();
+//    private final ArrayList<PowerUp> powerUps = new ArrayList<>();
+    private final ArrayList<OwnedPowerUp> powerUps = new ArrayList<>();
 
     public Country(String name, long budget) {
         this.name = name;
@@ -64,12 +65,30 @@ public final class Country {
         this.budget = l;
     }
 
-    public ArrayList<PowerUp> getPowerUps() {
+//    public ArrayList<PowerUp> getPowerUps() {
+//        return powerUps;
+//    }
+    public ArrayList<OwnedPowerUp> getPowerUps() {
         return powerUps;
     }
 
-    public void addPowerUp(PowerUp powerUp) {
-        powerUps.add(powerUp);
+//    public void addPowerUp(PowerUp powerUp) {
+//        powerUps.add(powerUp);
+//    }
+
+    public void addPowerUp(PowerUp powerUp, int amount) {
+        for (OwnedPowerUp ownedPowerUp : powerUps) {
+            if (ownedPowerUp.getPowerUp().getName().equals(powerUp.getName())) {
+                ownedPowerUp.addAmount(amount);
+                return;
+            }
+        }
+        powerUps.add(new OwnedPowerUp(powerUp, amount));
     }
+
+    public void addPowerUp(PowerUp powerUp) {
+        addPowerUp(powerUp, 1);
+    }
+
 
 }

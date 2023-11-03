@@ -14,4 +14,8 @@ public abstract class PowerUp {
     public PowerUp(String name) {
         this.name = name;
     }
+    public String toString() {
+        return name;
+    }
+
 }

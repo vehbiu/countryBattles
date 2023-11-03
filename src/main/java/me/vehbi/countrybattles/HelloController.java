@@ -5,7 +5,9 @@ import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
 import me.vehbi.countrybattles.country.Country;
+import me.vehbi.countrybattles.country.OwnedPowerUp;
 import me.vehbi.countrybattles.country.Strength;
+import me.vehbi.countrybattles.powerup.PowerUp;
 import me.vehbi.countrybattles.shop.Shop;
 import me.vehbi.countrybattles.shop.ShopItem;
 import me.vehbi.countrybattles.store.Countries;
@@ -19,6 +21,10 @@ import org.json.JSONObject;
 import java.util.Objects;
 
 public class HelloController {
+    @FXML
+    private ListView<OwnedPowerUp> currFightsPowerups;
+    @FXML
+    private Text currFightFightInfo;
     @FXML
     private Tab currFightTab;
     @FXML
@@ -140,6 +146,15 @@ public class HelloController {
         Countries.getCountries().forEach(country -> {
             if (!Objects.equals(country, selectedCountry)) fightableCountriesList.getItems().add(country);
         });
+
+        if (fightingAgainst != null) {
+            currFightFightInfo.setText(String.format(
+                    "%s (You) vs. %s", selectedCountry.getName(), fightingAgainst.getName()
+            ));
+            currFightsPowerups.getItems().clear();
+            currFightsPowerups.getItems().addAll(selectedCountry.getPowerUps());
+
+        }
 //        itemsList.getItems().clear();
 //        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
 
@@ -215,7 +230,6 @@ public class HelloController {
         currFightTab.setDisable(false);
 //        tabPane.getTabs().add(currFightTab);
         tabPane.getSelectionModel().select(currFightTab);
-
-
+        display();
     }
 }
