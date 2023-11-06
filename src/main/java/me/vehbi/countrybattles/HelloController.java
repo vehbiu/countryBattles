@@ -2,12 +2,10 @@ package me.vehbi.countrybattles;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
 import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.country.OwnedPowerUp;
 import me.vehbi.countrybattles.country.Strength;
-import me.vehbi.countrybattles.powerup.PowerUp;
 import me.vehbi.countrybattles.shop.Shop;
 import me.vehbi.countrybattles.shop.ShopItem;
 import me.vehbi.countrybattles.store.Countries;
@@ -22,7 +20,13 @@ import java.util.Objects;
 
 public class HelloController {
     @FXML
-    private ListView<OwnedPowerUp> currFightsPowerups;
+    private ListView<OwnedPowerUp> currFightOtherTeamPowerups;
+    @FXML
+    private Text currFightOtherCountryData;
+    @FXML
+    private Text currFightCountryData;
+    @FXML
+    private ListView<OwnedPowerUp> currFightPowerups;
     @FXML
     private Text currFightFightInfo;
     @FXML
@@ -81,7 +85,6 @@ public class HelloController {
 
     @FXML
     private void initialize() {
-        currFightTab.setDisable(true);
 //        tabPane.getTabs().remove(tabPane.getTabs().size() - 1);
         System.out.println("[Init] Initializing");
         System.out.println("[Init] Getting country data");
@@ -117,6 +120,7 @@ public class HelloController {
         System.out.println("[Init] Disabling tabs");
         tabPane.getTabs().forEach(tab -> tab.setDisable(true));
         tabPane.getTabs().get(0).setDisable(false);
+        currFightTab.setDisable(true);
 
         display();
     }
@@ -126,22 +130,16 @@ public class HelloController {
             countryList.getItems().addAll(Countries.getCountries());
             return;
         }
+        if (fightingAgainst == null) {
+            currFightTab.setDisable(true);
+        }
         armyPersonnel.setText(NumberUtil.formatNumber(selectedCountry.getArmySize()));
         armyBudget.setText("$" + NumberUtil.formatNumber(selectedCountry.getBudget()));
         armyStrength.setText(selectedCountry.getStrength().getText());
         armyStrengthProgress.setProgress((selectedCountry.getStrength().ordinal() + 1D) / Strength.values().length);
 
-//        Could just use the listView for storage
-        boolean isItemsSame = itemsList.getItems().size() == Shop.getItems().size();
-        if (isItemsSame) {
-            System.out.println("same");
-            itemsList.refresh();
-        } else {
-            System.out.println("not same");
-            itemsList.getItems().clear();
-//            Shop.getItems().addAll(Shop.getItems());
-            Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
-        }
+        itemsList.getItems().clear();
+        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
 
         Countries.getCountries().forEach(country -> {
             if (!Objects.equals(country, selectedCountry)) fightableCountriesList.getItems().add(country);
@@ -151,9 +149,12 @@ public class HelloController {
             currFightFightInfo.setText(String.format(
                     "%s (You) vs. %s", selectedCountry.getName(), fightingAgainst.getName()
             ));
-            currFightsPowerups.getItems().clear();
-            currFightsPowerups.getItems().addAll(selectedCountry.getPowerUps());
-
+            currFightPowerups.getItems().clear();
+            currFightPowerups.getItems().addAll(selectedCountry.getPowerUps());
+            currFightOtherTeamPowerups.getItems().clear();
+            currFightOtherTeamPowerups.getItems().addAll(fightingAgainst.getPowerUps());
+            currFightCountryData.setText(selectedCountry.getGeneralInfo());
+            currFightOtherCountryData.setText(fightingAgainst.getGeneralInfo());
         }
 //        itemsList.getItems().clear();
 //        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
@@ -173,6 +174,7 @@ public class HelloController {
 //        tabPane.getTabs().get(0).setDisable(true);
 //        tabPane.getTabs().get(1).setText("Your country - " + selected.getName().toString());
         tabPane.getTabs().remove(0);
+//        System.out.println(tabPane.getTabs().get(0));
         tabPane.getTabs().forEach(tab -> tab.setDisable(false));
         tabPane.getTabs().get(0).setText("Your country - " + selected.getName());
 //        tabPane.getTabs().get(0).getContent().setDisable(true);
@@ -232,4 +234,5 @@ public class HelloController {
         tabPane.getSelectionModel().select(currFightTab);
         display();
     }
+
 }

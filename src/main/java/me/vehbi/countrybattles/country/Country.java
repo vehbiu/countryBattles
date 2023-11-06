@@ -90,5 +90,9 @@ public final class Country {
         addPowerUp(powerUp, 1);
     }
 
+    public String getGeneralInfo() {
+        return String.format("Name: %s\nArmy Size: %s\nBudget: %s", name, NumberUtil.withCommas(armySize), NumberUtil.withCommas(budget));
+    }
+
 
 }

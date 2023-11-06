@@ -4,6 +4,8 @@ import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.powerup.impl.RandomDamage;
 import me.vehbi.countrybattles.shop.ShopItem;
 
+import java.util.Random;
+
 public class RDamage extends ShopItem {
     public RDamage() {
         super("Random Damage", 100_000);

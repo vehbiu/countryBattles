@@ -141,29 +141,6 @@
             </VBox>
          </content>
       </Tab>
-      <Tab text="Options">
-         <content>
-            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
-               <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-               </padding>
-               <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Options">
-                     <font>
-                        <Font name="System Bold" size="16.0" />
-                     </font>
-                  </Text>
-                  <Group>
-                     <children>
-                        <Button mnemonicParsing="false" onMouseClicked="#runSaveGameState" prefWidth="116.0" text="Save Game State" />
-                        <Button layoutX="-112.0" mnemonicParsing="false" onMouseClicked="#loadSavedState" prefWidth="116.0" text="Load Last Saved " />
-                     </children>
-                  </Group>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Messed up? Click &quot;Load Last Saved&quot; to load your last saved Game State" />
-               </children>
-            </VBox>
-         </content>
-      </Tab>
       <Tab fx:id="currFightTab1" text="Old Current Fight">
          <content>
             <AnchorPane>
@@ -206,7 +183,7 @@
                               <Font name="System Bold" size="16.0" />
                            </font>
                         </Text>
-                        <ListView fx:id="currFightsPowerups" prefHeight="92.0" prefWidth="231.0" />
+                        <ListView fx:id="currFightPowerups" prefHeight="92.0" prefWidth="231.0" />
                         <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="294.0" text="Use (1x) PowerUp" />
                      </children>
                      <padding>
@@ -214,8 +191,65 @@
                      </padding>
                   </VBox>
                   <Button mnemonicParsing="false" prefHeight="89.0" prefWidth="231.0" text="Next Round" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <VBox alignment="CENTER" spacing="2.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="==== Other Team Powerups ====" textAlignment="CENTER" wrappingWidth="279.60418701171875">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Text>
+                        <ListView fx:id="currFightOtherTeamPowerups" prefHeight="92.0" prefWidth="231.0" />
+                        <Button disable="true" mnemonicParsing="false" prefHeight="25.0" prefWidth="294.0" text="These will be used automatically" />
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.rowIndex="2">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="===== Your Country Info =====" textAlignment="CENTER" wrappingWidth="279.60418701171875">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="currFightCountryData" text="test" wrappingWidth="256.5" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="===== Other Country Info =====" textAlignment="CENTER" wrappingWidth="279.60418701171875">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Text>
+                        <Text fx:id="currFightOtherCountryData" text="test" wrappingWidth="264.60418701171875" />
+                     </children>
+                  </VBox>
                </children>
             </GridPane>
+         </content>
+      </Tab>
+      <Tab text="Options">
+         <content>
+            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Options">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <Group>
+                     <children>
+                        <Button mnemonicParsing="false" onMouseClicked="#runSaveGameState" prefWidth="116.0" text="Save Game State" />
+                        <Button layoutX="-112.0" mnemonicParsing="false" onMouseClicked="#loadSavedState" prefWidth="116.0" text="Load Last Saved " />
+                     </children>
+                  </Group>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Messed up? Click &quot;Load Last Saved&quot; to load your last saved Game State" />
+               </children>
+            </VBox>
          </content>
       </Tab>
    </tabs>

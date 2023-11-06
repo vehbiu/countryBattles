@@ -1,6 +1,7 @@
 package me.vehbi.countrybattles.country;
 
 import me.vehbi.countrybattles.powerup.PowerUp;
+import org.json.JSONObject;
 
 public class OwnedPowerUp {
     private final PowerUp powerUp;
@@ -22,5 +23,15 @@ public class OwnedPowerUp {
     @Override
     public String toString() {
         return String.format("%sx %s", amount, powerUp.getName());
+    }
+    public JSONObject toJson() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("name", powerUp.getName());
+        jsonObject.put("amount", amount);
+        return jsonObject;
+    }
+
+    public static OwnedPowerUp fromJson(JSONObject jsonObject) {
+        return new OwnedPowerUp(PowerUp.getByName(jsonObject.getString("name")), jsonObject.getInt("amount"));
     }
 }
