@@ -20,6 +20,14 @@ public class OwnedPowerUp {
         this.amount += amount;
     }
 
+    public int getAmount() {
+        return amount;
+    }
+
+    public void rmvAmount(int amt) {
+        this.amount -= amt;
+    }
+
     @Override
     public String toString() {
         return String.format("%sx %s", amount, powerUp.getName());

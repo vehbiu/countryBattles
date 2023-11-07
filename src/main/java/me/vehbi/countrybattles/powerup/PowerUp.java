@@ -30,9 +30,9 @@ public abstract class PowerUp {
             case DeleteRandomPowerUp.NAME -> {
                 return new DeleteRandomPowerUp();
             }
-
+            default -> throw new IllegalStateException("Unexpected value: " + name);
         }
-        return null;
+//        return null;
     }
 
 }
