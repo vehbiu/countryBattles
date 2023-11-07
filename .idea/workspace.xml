@@ -4,24 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="Fix depends">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/OwnedPowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/OwnedPowerUp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Strength.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Strength.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/PowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/PowerUp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/DeleteRandomPowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/DeleteRandomPowerUp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/RandomDamage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/RandomDamage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/Shop.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/ShopItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/ShopItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/RDamage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/RDamage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/Soldier.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/Soldier.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/store/Countries.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/store/Countries.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/state/GameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/state/GameState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/state.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/state.json" afterDir="false" />
-    </list>
+    <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="lol" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -135,7 +118,7 @@
       <workItem from="1698940698138" duration="2984000" />
       <workItem from="1699027248474" duration="3027000" />
       <workItem from="1699289987722" duration="2994000" />
-      <workItem from="1699361005851" duration="4843000" />
+      <workItem from="1699361005851" duration="4874000" />
     </task>
     <task id="LOCAL-00001" summary="Fix depends">
       <option name="closed" value="true" />
@@ -145,7 +128,15 @@
       <option name="project" value="LOCAL" />
       <updated>1699361359607</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="lol">
+      <option name="closed" value="true" />
+      <created>1699366284122</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1699366284122</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -164,7 +155,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Fix depends" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix depends" />
+    <MESSAGE value="lol" />
+    <option name="LAST_COMMIT_MESSAGE" value="lol" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

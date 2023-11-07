@@ -12,6 +12,7 @@ public final class Countries {
     public static void addCountry(Country country) {
         countries.add(country);
     }
+
     public static Country getCountry(String name) {
         for (Country country : countries) {
             if (country.getName().equals(name))
