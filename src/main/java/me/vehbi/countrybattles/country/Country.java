@@ -77,10 +77,6 @@ public final class Country {
         powerUps.add(new OwnedPowerUp(powerUp, amount));
     }
 
-    public void rmvPowerUp(OwnedPowerUp powerUp) {
-        this.powerUps.remove(powerUp);
-    }
-
     public void addPowerUp(PowerUp powerUp) {
         addPowerUp(powerUp, 1);
     }
