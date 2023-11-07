@@ -5,7 +5,7 @@ import me.vehbi.countrybattles.shop.impl.Soldier;
 
 import java.util.ArrayList;
 
-public class Shop {
+public final class Shop {
     private static final ArrayList<ShopItem> items = new ArrayList<>() {{
         add(new Soldier());
         add(new RDamage());

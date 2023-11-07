@@ -3,6 +3,7 @@ package me.vehbi.countrybattles.country;
 import me.vehbi.countrybattles.powerup.PowerUp;
 import me.vehbi.countrybattles.util.NumberUtil;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -10,31 +11,21 @@ public final class Country {
     private final String name;
     private int armySize;
     private long budget;
-//    private final ArrayList<PowerUp> powerUps = new ArrayList<>();
     private final ArrayList<OwnedPowerUp> powerUps = new ArrayList<>();
 
     public Country(String name, long budget) {
         this.name = name;
         this.budget = budget;
-//        this.armySize = (int) (budget * 0.75 / 10_000);
-//        this.budget -= armySize * 10_000L;
-//        this.strength = Strength.getStrength(armySize);
     }
 
     public Country(String name, long budget, int armySize) {
         this.name = name;
         this.budget = budget;
         this.armySize = armySize;
-//        this.strength = Strength.getStrength(armySize);
     }
 
     public boolean willWinAgainst(Country other) {
         return true;
-//        if ((strength > other.getStrength()) && (strength.ordinal() > other.getStrength().ordinal() + 1)) {
-//            return true;
-//        } else if ((strength < other.getStrength()) && (strength.ordinal() < other.getStrength().ordinal() - 1)) {
-//            return false;
-//        }
     }
 
     public String toString() {
@@ -57,7 +48,7 @@ public final class Country {
         return budget;
     }
 
-    public Object getName() {
+    public String getName() {
         return name;
     }
 
@@ -65,17 +56,17 @@ public final class Country {
         this.budget = l;
     }
 
-//    public ArrayList<PowerUp> getPowerUps() {
-//        return powerUps;
-//    }
     public ArrayList<OwnedPowerUp> getPowerUps() {
         return powerUps;
     }
 
-//    public void addPowerUp(PowerUp powerUp) {
-//        powerUps.add(powerUp);
-//    }
-
+    public JSONArray getPowerUpsAsJson() {
+        JSONArray powerUps = new JSONArray();
+        for (OwnedPowerUp ownedPowerUp : this.powerUps) {
+            powerUps.put(ownedPowerUp.toJson());
+        }
+        return powerUps;
+    }
     public void addPowerUp(PowerUp powerUp, int amount) {
         for (OwnedPowerUp ownedPowerUp : powerUps) {
             if (ownedPowerUp.getPowerUp().getName().equals(powerUp.getName())) {
@@ -94,5 +85,10 @@ public final class Country {
         return String.format("Name: %s\nArmy Size: %s\nBudget: %s", name, NumberUtil.withCommas(armySize), NumberUtil.withCommas(budget));
     }
 
-
+    public void setPowerUps(JSONArray powerups) {
+        this.powerUps.clear();
+        powerups.forEach(p -> {
+            this.powerUps.add(OwnedPowerUp.fromJson((JSONObject) p));
+        });
+    }
 }

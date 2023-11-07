@@ -24,6 +24,7 @@ public class OwnedPowerUp {
     public String toString() {
         return String.format("%sx %s", amount, powerUp.getName());
     }
+
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("name", powerUp.getName());

@@ -7,7 +7,6 @@ public abstract class ShopItem {
     private final String name;
     private final long price;
 
-
     public ShopItem(String name, long price) {
         this.name = name;
         this.price = price;
@@ -21,12 +20,12 @@ public abstract class ShopItem {
         return name;
     }
 
-    public void buy(Country country) {
-        if (country.getBudget() >= price) {
-            country.setBudget(country.getBudget() - price);
-            execute(country);
-        }
-    }
+//    public void buy(Country country) {
+//        if (country.getBudget() >= price) {
+//            country.setBudget(country.getBudget() - price);
+//            execute(country);
+//        }
+//    }
 
     public abstract void execute(Country country);
 

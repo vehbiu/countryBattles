@@ -14,31 +14,11 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<TabPane fx:id="tabPane" blendMode="SRC_ATOP" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.countrybattles.HelloController">
+<TabPane fx:id="tabPane" blendMode="SRC_ATOP" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.countrybattles.HelloController">
    <tabs>
-      <Tab text="Pick Country">
-         <content>
-            <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
-               <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-               </padding>
-               <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select the Country that you will play as. Don't just pick the strongest country, pick a challenging fight!" />
-                  <ListView fx:id="countryList" prefHeight="387.0" prefWidth="601.0" />
-                  <Button onAction="#runPickCountry" text="Pick Country" />
-                  <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </Text>
-               </children>
-            </VBox>
-         </content>
-      </Tab>
       <Tab text="Your Country">
          <content>
             <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
@@ -94,9 +74,28 @@
             </VBox>
          </content>
       </Tab>
-      <Tab text="Shop">
+      <Tab text="Pick Country">
          <content>
             <VBox alignment="CENTER" prefHeight="425.0" prefWidth="830.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Select the Country that you will play as. Don't just pick the strongest country, pick a challenging fight!" />
+                  <ListView fx:id="countryList" prefHeight="387.0" prefWidth="601.0" />
+                  <Button onAction="#runPickCountry" text="Pick Country" />
+                  <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="WARNING: This cannot be changed!">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Text>
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <Tab text="Shop">
+         <content>
+            <VBox alignment="CENTER" prefHeight="528.0" prefWidth="845.0" spacing="20.0">
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
@@ -113,6 +112,12 @@
                         <TextField fx:id="purchaseQty" layoutX="-54.0" prefHeight="25.0" prefWidth="53.0" promptText="quant." text="1" />
                      </children>
                   </Group>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="PowerUps Owned">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Text>
+                  <ListView fx:id="powerupsOwnedList" prefHeight="200.0" prefWidth="800.0" />
                   <Text fill="#000000ac" strokeType="OUTSIDE" strokeWidth="0.0" text="TIP: Check here often to see what you can improve!" />
                </children>
             </VBox>
@@ -141,34 +146,18 @@
             </VBox>
          </content>
       </Tab>
-      <Tab fx:id="currFightTab1" text="Old Current Fight">
-         <content>
-            <AnchorPane>
-               <children>
-                  <Text fx:id="currFightFightInfo13" layoutX="167.0" layoutY="20.0" strokeType="OUTSIDE" strokeWidth="0.0" text="countryA vs. countryB" textAlignment="CENTER" wrappingWidth="496.9375">
-                     <font>
-                        <Font name="System Bold" size="16.0" />
-                     </font>
-                  </Text>
-                  <Text layoutX="14.0" layoutY="84.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Your Powerups" />
-                  <Line endX="715.0" layoutX="115.0" layoutY="71.0" startX="-115.0" />
-                  <Line endX="578.178466796875" endY="304.0" layoutX="-172.0" layoutY="123.0" startX="578.178466796875" startY="-50.5" />
-               </children>
-            </AnchorPane>
-         </content>
-      </Tab>
       <Tab fx:id="currFightTab" text="Current Fight">
          <content>
-            <GridPane>
+            <GridPane gridLinesVisible="true">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="297.0" minWidth="10.0" prefWidth="297.0" />
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="277.0" minWidth="10.0" prefWidth="230.33331298828125" />
                   <ColumnConstraints hgrow="SOMETIMES" maxWidth="316.66668701171875" minWidth="10.0" prefWidth="316.66668701171875" />
               </columnConstraints>
               <rowConstraints>
-                <RowConstraints maxHeight="139.66665649414062" minHeight="10.0" prefHeight="69.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="264.66668701171875" minHeight="0.0" prefHeight="171.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="288.0" minHeight="10.0" prefHeight="184.66665649414062" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="139.66665649414062" minHeight="10.0" prefHeight="54.000005340576166" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="311.19999389648444" minHeight="0.0" prefHeight="311.19999389648444" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="288.0" minHeight="10.0" prefHeight="150.40000610351558" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
                   <Text fx:id="currFightFightInfo" strokeType="OUTSIDE" strokeWidth="0.0" text="countryA vs. countryB" textAlignment="CENTER" wrappingWidth="231.60418701171875" GridPane.columnIndex="1">
@@ -190,7 +179,10 @@
                         <Insets left="10.0" right="10.0" />
                      </padding>
                   </VBox>
-                  <Button mnemonicParsing="false" prefHeight="89.0" prefWidth="231.0" text="Next Round" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Button mnemonicParsing="false" prefHeight="89.0" prefWidth="231.0" text="Next Round" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <GridPane.margin>
+                        <Insets left="5.0" right="5.0" />
+                     </GridPane.margin></Button>
                   <VBox alignment="CENTER" spacing="2.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="==== Other Team Powerups ====" textAlignment="CENTER" wrappingWidth="279.60418701171875">

@@ -14,9 +14,8 @@ public final class Countries {
     }
     public static Country getCountry(String name) {
         for (Country country : countries) {
-            if (country.getName().equals(name)) {
+            if (country.getName().equals(name))
                 return country;
-            }
         }
         return null;
     }

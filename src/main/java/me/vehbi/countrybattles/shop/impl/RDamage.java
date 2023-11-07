@@ -10,7 +10,6 @@ public class RDamage extends ShopItem {
     public RDamage() {
         super("Random Damage", 100_000);
     }
-
     @Override
     public void execute(Country country) {
         country.addPowerUp(new RandomDamage());

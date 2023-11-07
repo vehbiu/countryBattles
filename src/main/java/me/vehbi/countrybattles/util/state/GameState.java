@@ -7,8 +7,8 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class GameState {
-    private Country selectedCountry;
-    private ArrayList<Country> countries;
+    private final Country selectedCountry;
+    private final ArrayList<Country> countries;
 
     public GameState(Country selectedCountry, ArrayList<Country> countries) {
         this.selectedCountry = selectedCountry;
@@ -22,7 +22,7 @@ public class GameState {
                 put("name", country.getName());
                 put("armySize", country.getArmySize());
                 put("budget", country.getBudget());
-                put("powerups", country.getPowerUps());
+                put("powerups", country.getPowerUpsAsJson());
             }});
         }
         return new JSONObject() {{

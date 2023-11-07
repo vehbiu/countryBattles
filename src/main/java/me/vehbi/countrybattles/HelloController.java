@@ -20,6 +20,8 @@ import java.util.Objects;
 
 public class HelloController {
     @FXML
+    private ListView<OwnedPowerUp> powerupsOwnedList;
+    @FXML
     private ListView<OwnedPowerUp> currFightOtherTeamPowerups;
     @FXML
     private Text currFightOtherCountryData;
@@ -65,14 +67,9 @@ public class HelloController {
             if (cCountry == null) return;
             cCountry.setArmySize(country.getInt("armySize"));
             cCountry.setBudget(country.getLong("budget"));
-//            cCountry.setPowerUps(country.getJSONArray("powerups"));
+            cCountry.setPowerUps(country.getJSONArray("powerups"));
         });
         this.selectedCountry = Countries.getCountry(selectedCountry);
-//        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
-//        tabPane.getTabs().get(0).setDisable(true);
-//        tabPane.getTabs().get(1).setText("Your country - " + selectedCountry);
-//        tabPane.getSelectionModel().select(1);
-//        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
         if (tabPane.getTabs().get(0).getText().toLowerCase().contains("pick")) {
             tabPane.getTabs().remove(0);
             tabPane.getTabs().forEach(tab -> tab.setDisable(false));
@@ -85,7 +82,6 @@ public class HelloController {
 
     @FXML
     private void initialize() {
-//        tabPane.getTabs().remove(tabPane.getTabs().size() - 1);
         System.out.println("[Init] Initializing");
         System.out.println("[Init] Getting country data");
         JSONArray data = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countries.json")).getFile());
@@ -141,6 +137,9 @@ public class HelloController {
         itemsList.getItems().clear();
         Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
 
+        powerupsOwnedList.getItems().clear();
+        powerupsOwnedList.getItems().addAll(selectedCountry.getPowerUps());
+
         Countries.getCountries().forEach(country -> {
             if (!Objects.equals(country, selectedCountry)) fightableCountriesList.getItems().add(country);
         });
@@ -156,9 +155,6 @@ public class HelloController {
             currFightCountryData.setText(selectedCountry.getGeneralInfo());
             currFightOtherCountryData.setText(fightingAgainst.getGeneralInfo());
         }
-//        itemsList.getItems().clear();
-//        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
-
     }
 
     @FXML
@@ -170,14 +166,9 @@ public class HelloController {
         }
         if (!NotifUtil.showConfirm("Are you sure you want to pick " + selected.getName().toString() + "?")) return;
         this.selectedCountry = selected;
-//        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
-//        tabPane.getTabs().get(0).setDisable(true);
-//        tabPane.getTabs().get(1).setText("Your country - " + selected.getName().toString());
         tabPane.getTabs().remove(0);
-//        System.out.println(tabPane.getTabs().get(0));
         tabPane.getTabs().forEach(tab -> tab.setDisable(false));
         tabPane.getTabs().get(0).setText("Your country - " + selected.getName());
-//        tabPane.getTabs().get(0).getContent().setDisable(true);
         tabPane.getSelectionModel().select(0);
         display();
 
@@ -230,7 +221,6 @@ public class HelloController {
         if (!NotifUtil.showConfirm("Are you sure you want to fight against " + fightingAgainst.getName() + "?")) return;
         tabPane.getTabs().forEach(tab -> tab.setDisable(true));
         currFightTab.setDisable(false);
-//        tabPane.getTabs().add(currFightTab);
         tabPane.getSelectionModel().select(currFightTab);
         display();
     }
