@@ -82,6 +82,7 @@ public class HelloController {
 
     @FXML
     private void initialize() {
+        itemsList.getItems().addAll(Shop.items);
         System.out.println("[Init] Initializing");
         System.out.println("[Init] Getting country data");
         JSONArray data = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countries.json")).getFile());
@@ -134,8 +135,9 @@ public class HelloController {
         armyStrength.setText(selectedCountry.getStrength().getText());
         armyStrengthProgress.setProgress((selectedCountry.getStrength().ordinal() + 1D) / Strength.values().length);
 
-        itemsList.getItems().clear();
-        Shop.getItems().forEach(shopItem -> itemsList.getItems().add(shopItem));
+//        itemsList.getItems().clear();
+//        itemsList.getItems().addAll(Shop.items);
+        itemsList.refresh();
 
         powerupsOwnedList.getItems().clear();
         powerupsOwnedList.getItems().addAll(selectedCountry.getPowerUps());
@@ -164,7 +166,7 @@ public class HelloController {
             NotifUtil.showError("You have not selected a Country! test");
             return;
         }
-        if (!NotifUtil.showConfirm("Are you sure you want to pick " + selected.getName().toString() + "?")) return;
+        if (!NotifUtil.showConfirm("Are you sure you want to pick " + selected.getName() + "?")) return;
         this.selectedCountry = selected;
         tabPane.getTabs().remove(0);
         tabPane.getTabs().forEach(tab -> tab.setDisable(false));

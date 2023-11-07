@@ -82,7 +82,7 @@ public final class Country {
     }
 
     public String getGeneralInfo() {
-        return String.format("Name: %s\nArmy Size: %s\nBudget: %s", name, NumberUtil.withCommas(armySize), NumberUtil.withCommas(budget));
+        return String.format("Name: %s\nArmy Size: %s\nBudget: $%s", name, NumberUtil.withCommas(armySize), NumberUtil.withCommas(budget));
     }
 
     public void setPowerUps(JSONArray powerups) {
