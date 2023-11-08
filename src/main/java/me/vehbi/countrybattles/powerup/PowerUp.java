@@ -1,6 +1,7 @@
 package me.vehbi.countrybattles.powerup;
 
 import me.vehbi.countrybattles.country.Country;
+import me.vehbi.countrybattles.powerup.impl.AtomicBomb;
 import me.vehbi.countrybattles.powerup.impl.RandomDamage;
 import me.vehbi.countrybattles.powerup.impl.DeleteRandomPowerUp;
 
@@ -29,6 +30,9 @@ public abstract class PowerUp {
             }
             case DeleteRandomPowerUp.NAME -> {
                 return new DeleteRandomPowerUp();
+            }
+            case AtomicBomb.NAME ->  {
+                return new AtomicBomb();
             }
 
         }

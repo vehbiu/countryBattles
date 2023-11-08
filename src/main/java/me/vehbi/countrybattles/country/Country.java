@@ -28,10 +28,6 @@ public final class Country {
         return true;
     }
 
-    public String toString() {
-        return String.format("%s - $%s - %s personnel", name, NumberUtil.formatNumber(budget), NumberUtil.formatNumber(armySize));
-    }
-
     public Strength getStrength() {
         return Strength.getStrength(armySize);
     }
@@ -87,8 +83,10 @@ public final class Country {
 
     public void setPowerUps(JSONArray powerups) {
         this.powerUps.clear();
-        powerups.forEach(p -> {
-            this.powerUps.add(OwnedPowerUp.fromJson((JSONObject) p));
-        });
+        powerups.forEach(p -> this.powerUps.add(OwnedPowerUp.fromJson((JSONObject) p)));
+    }
+
+    public String toString() {
+        return String.format("%s - $%s - %s personnel", name, NumberUtil.formatNumber(budget), NumberUtil.formatNumber(armySize));
     }
 }

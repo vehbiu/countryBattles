@@ -16,4 +16,14 @@ public final class NumberUtil {
     public static String withCommas(long number) {
         return String.format("%,d", number);
     }
+
+    /**
+     * Returns a random number between start and end
+     * @param start The number to start with (inclusive)
+     * @param end The number to end with (inclusive)
+     * @return A random number between start and end
+     */
+    public static int randomBetween(int start, int end) {
+        return (int) (Math.random() * (end - start + 1) + start);
+    }
 }
