@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.Tab?>
@@ -16,7 +17,6 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-
 
 <TabPane fx:id="tabPane" blendMode="SRC_ATOP" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.countrybattles.HelloController">
    <tabs>
@@ -174,17 +174,12 @@
                            </font>
                         </Text>
                         <ListView fx:id="currFightPowerups" prefHeight="92.0" prefWidth="231.0" />
-                        <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="294.0" text="Use (1x) PowerUp" />
+                        <Button mnemonicParsing="false" onMouseClicked="#runUsePowerup" prefHeight="25.0" prefWidth="294.0" text="Use (1x) PowerUp" />
                      </children>
                      <padding>
                         <Insets left="10.0" right="10.0" />
                      </padding>
                   </VBox>
-                  <Button mnemonicParsing="false" prefHeight="89.0" prefWidth="231.0" text="Next Round" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                     <GridPane.margin>
-                        <Insets left="5.0" right="5.0" />
-                     </GridPane.margin>
-                  </Button>
                   <VBox alignment="CENTER" spacing="2.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="==== Other Team Powerups ====" textAlignment="CENTER" wrappingWidth="279.60418701171875">
@@ -217,6 +212,36 @@
                            </font>
                         </Text>
                         <Text fx:id="currFightOtherCountryData" text="test" wrappingWidth="264.60418701171875" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <VBox alignment="CENTER" prefHeight="30.0" prefWidth="201.0">
+                           <children>
+                              <ChoiceBox fx:id="fightAttackMethod" prefWidth="150.0" />
+                              <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Attack Method" />
+                           </children>
+                           <VBox.margin>
+                              <Insets left="15.0" right="15.0" />
+                           </VBox.margin>
+                        </VBox>
+                        <VBox prefHeight="64.0" prefWidth="201.0" spacing="2.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#runNextRound" prefHeight="89.0" prefWidth="231.0" text="Next Round" />
+                              <Button mnemonicParsing="false" onAction="#runRetreat" prefHeight="89.0" prefWidth="201.0" text="Retreat" textFill="RED">
+                                 <graphic>
+                                    <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="(25% Army &amp; Cash Loss)" textAlignment="JUSTIFY" wrappingWidth="139.3828125">
+                                       <font>
+                                          <Font name="System Bold" size="12.0" />
+                                       </font>
+                                    </Text>
+                                 </graphic>
+                              </Button>
+                           </children>
+                           <VBox.margin>
+                              <Insets left="15.0" right="15.0" />
+                           </VBox.margin>
+                        </VBox>
                      </children>
                   </VBox>
                </children>

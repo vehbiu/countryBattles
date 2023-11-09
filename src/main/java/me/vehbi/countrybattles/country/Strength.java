@@ -1,5 +1,7 @@
 package me.vehbi.countrybattles.country;
 
+import me.vehbi.countrybattles.util.NumberUtil;
+
 public enum Strength {
     VERY_WEAK("Very Weak"), WEAK("Weak"), OKAY("Okay"), STRONG("Strong"), VERY_STRONG("Very Strong");
     private final String text;
@@ -24,4 +26,5 @@ public enum Strength {
             return VERY_STRONG;
         }
     }
+
 }

@@ -1,8 +1,11 @@
 package me.vehbi.countrybattles;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
+import me.vehbi.countrybattles.country.AttackMethod;
 import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.country.OwnedPowerUp;
 import me.vehbi.countrybattles.country.Strength;
@@ -19,6 +22,8 @@ import org.json.JSONObject;
 import java.util.Objects;
 
 public class HelloController {
+    @FXML
+    private ChoiceBox<AttackMethod> fightAttackMethod;
     @FXML
     private ListView<OwnedPowerUp> powerupsOwnedList;
     @FXML
@@ -82,7 +87,14 @@ public class HelloController {
 
     @FXML
     private void initialize() {
+        /* Add Attack Methods */
+        fightAttackMethod.getItems().addAll(AttackMethod.values());
+        fightAttackMethod.getSelectionModel().select(0);
+
+        /* Add Shop Items */
         itemsList.getItems().addAll(Shop.items);
+
+        /* Add Countries */
         System.out.println("[Init] Initializing");
         System.out.println("[Init] Getting country data");
         JSONArray data = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countries.json")).getFile());
@@ -95,6 +107,7 @@ public class HelloController {
             ));
         });
 
+        /* Add Military Data */
         System.out.println("[Init] Getting military data");
         JSONArray mil = FileUtil.readAsJSONArray(Objects.requireNonNull(getClass().getResource("countriesmil.json")).getFile());
         System.out.println("[Init] Adding military data");
@@ -114,11 +127,13 @@ public class HelloController {
             return;
         }
 
+        /* Disable tabs */
         System.out.println("[Init] Disabling tabs");
         tabPane.getTabs().forEach(tab -> tab.setDisable(true));
         tabPane.getTabs().get(0).setDisable(false);
         currFightTab.setDisable(true);
 
+        /* Add countries to list */
         display();
     }
 
@@ -227,4 +242,34 @@ public class HelloController {
         display();
     }
 
+    @FXML
+    private void runNextRound() {
+    }
+
+    @FXML
+    private void runRetreat() {
+        if (!NotifUtil.showConfirm("Are you sure you want to retreat?")) return;
+        fightingAgainst = null;
+        selectedCountry.setArmySize((int) (selectedCountry.getArmySize() * 0.75)); /* 25% loss */
+        selectedCountry.setBudget((long) (selectedCountry.getBudget() * 0.75)); /* 25% loss */
+        tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+        currFightTab.setDisable(true);
+        tabPane.getSelectionModel().select(0);
+        NotifUtil.showInfo("You have retreated! You have lost 25% of your army and cash!");
+        display();
+    }
+
+    @FXML
+    private void runUsePowerup() {
+        OwnedPowerUp powerUp = currFightPowerups.getSelectionModel().getSelectedItem();
+        if (powerUp == null) {
+            NotifUtil.showError("You have not selected a powerup!");
+            return;
+        }
+        if (!NotifUtil.showConfirm("Are you sure you want to use " + powerUp.getPowerUp().getName() + "?")) return;
+        powerUp.getPowerUp().execute(fightingAgainst);
+        selectedCountry.getPowerUps().remove(powerUp);
+        NotifUtil.showInfo("You have used " + powerUp.getPowerUp().getName() + "!");
+        display();
+    }
 }

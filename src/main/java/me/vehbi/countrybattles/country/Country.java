@@ -24,8 +24,8 @@ public final class Country {
         this.armySize = armySize;
     }
 
-    public boolean willWinAgainst(Country other) {
-        return true;
+    public void attackRoundAgainst(Country against, AttackMethod attackMethod) {
+        Strength strength = getStrength();
     }
 
     public Strength getStrength() {
