@@ -16,8 +16,18 @@ public class AtomicBomb extends PowerUp {
     @Override
     public void execute(Country against) {
         int size = against.getArmySize();
-        int lost = NumberUtil.randomBetween((int)(size * 0.65), (int)(size * 0.85));
-        against.setArmySize(lost);
+//        int lost = NumberUtil.randomBetween((int)(size * 0.65), (int)(size * 0.85));
+        int lost;
+        if (size < 100_000) {
+            lost = NumberUtil.randomBetween((int)(size * 0.85), (int)(size * 0.99));
+        } else if (size < 1_000_000) {
+            lost = NumberUtil.randomBetween((int)(size * 0.75), (int)(size * 0.85));
+        } else if (size < 10_000_000) {
+            lost = NumberUtil.randomBetween((int)(size * 0.65), (int)(size * 0.75));
+        } else {
+            lost = NumberUtil.randomBetween((int)(size * 0.55), (int)(size * 0.65));
+        }
+        against.rmvArmySize(lost);
         NotifUtil.showMsgDialog(against.getName() + " has lost " + NumberUtil.formatNumber(lost) + " soldiers.", "Atomic Bomb", JOptionPane.INFORMATION_MESSAGE);
     }
 }

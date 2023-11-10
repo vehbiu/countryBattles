@@ -245,31 +245,30 @@ public class HelloController {
 
     @FXML
     private void runNextRound() {
-if (fightingAgainst == null) {
+        if (fightingAgainst == null) {
             NotifUtil.showError("You have not selected a country to fight against!");
             return;
         }
         if (!NotifUtil.showConfirm("Are you sure you want to fight against " + fightingAgainst.getName() + "?")) return;
         selectedCountry.attackRoundAgainst(fightingAgainst, fightAttackMethod.getSelectionModel().getSelectedItem());
-        if (selectedCountry.getArmySize() <= 0) {
+        if (selectedCountry.getArmySize() <= 50) {
+            selectedCountry.setArmySize(0);
             System.out.println("New army size: " + selectedCountry.getArmySize());
             NotifUtil.showError("You have lost the fight! You have lost all your army!");
             tabPane.getTabs().forEach(tab -> tab.setDisable(false));
             currFightTab.setDisable(true);
             tabPane.getSelectionModel().select(0);
             fightingAgainst = null;
-            display();
-            return;
         }
-        if (fightingAgainst.getArmySize() <= 0) {
-            NotifUtil.showSuccess("You have won the fight! You have gained " + fightingAgainst.getBudget() + " cash!");
-            selectedCountry.setBudget(selectedCountry.getBudget() + fightingAgainst.getBudget());
+        if (fightingAgainst.getArmySize() <= 50) {
+            fightingAgainst.setArmySize(0);
+            NotifUtil.showSuccess("You have won the fight! You have gained $" + NumberUtil.formatNumber(fightingAgainst.getBudget()));
+            selectedCountry.addBudget(fightingAgainst.getBudget());
+            fightingAgainst.setBudget(0);
             tabPane.getTabs().forEach(tab -> tab.setDisable(false));
             currFightTab.setDisable(true);
             tabPane.getSelectionModel().select(0);
             fightingAgainst = null;
-            display();
-            return;
         }
         display();
     }

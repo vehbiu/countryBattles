@@ -24,18 +24,39 @@ public final class Country {
         this.armySize = armySize;
     }
 
-    public void attackRoundAgainst(Country against, AttackMethod attackMethod) {
-        int armySize = getArmySize();
-        int againstArmySize = against.getArmySize();
-        double attackPower = AttackMethod.getAttackPower(attackMethod);
-        if (getStrength().ordinal() > against.getStrength().ordinal()) {
-            attackPower += 0.1;
-        }
-        System.out.println("Attack Power: " + attackPower);
-        int attackAmount = (int) (armySize * attackPower);
-        against.setArmySize((int) (againstArmySize * (1 - attackPower)));
-        rmvArmySize(attackAmount);
+//    public void attackRoundAgainst(Country against, AttackMethod attackMethod) {
+//        int armySize = getArmySize();
+//        double attackPower = AttackMethod.getAttackPower(attackMethod); // number between 0 and 1
+//        if (getStrength().ordinal() > against.getStrength().ordinal()) {
+//            attackPower += (attackPower + 0.2 <= 1.0) ? 0.2 : (1.0 - attackPower);
+//        }
+//        double againstAttackPower = 1.0 - attackPower;
+//        System.out.println("Attack Power: " + attackPower);
+//        System.out.println("Against Attack Power: " + againstAttackPower);
+//        int attackAmount = (int) (against.getArmySize() * attackPower);
+//        against.rmvArmySize(attackAmount);
+//        int againstAttackAmount = (int) (armySize * againstAttackPower);
+//        rmvArmySize(againstAttackAmount);
+//    }
+public void attackRoundAgainst(Country against, AttackMethod attackMethod) {
+    int armySize = getArmySize();
+    double attackPower = AttackMethod.getAttackPower(attackMethod); // number between 0 and 1
+    if (getStrength().ordinal() > against.getStrength().ordinal()) {
+        attackPower += (attackPower + 0.2 <= 1.0) ? 0.2 : (1.0 - attackPower);
     }
+    double againstAttackPower = 1.0 - attackPower;
+//    System.out.println("Attack Power: " + attackPower);
+//    System.out.println("Against Attack Power: " + againstAttackPower);
+
+    int attackAmount = (int) (against.getArmySize() * attackPower);
+
+    against.rmvArmySize(attackAmount);
+    int weLose = attackAmount * NumberUtil.randomBetween(3, 10) / 10;
+    rmvArmySize(weLose);
+
+    System.out.println("We lost " + weLose + " soldiers.");
+    System.out.println("They lost " + attackAmount + " soldiers.");
+}
 
     public Strength getStrength() {
         return Strength.getStrength(armySize);
@@ -47,8 +68,12 @@ public final class Country {
     public void setArmySize(int armySize) {
         this.armySize = armySize;
     }
-    public void rmvArmySize(int armySize) {
-        this.armySize -= armySize;
+    public void rmvArmySize(int amount) {
+        if (armySize - amount < 0) {
+            this.armySize = 0;
+            return;
+        }
+        this.armySize -= amount;
     }
 
     public long getBudget() {
@@ -56,6 +81,10 @@ public final class Country {
     }
     public void setBudget(long l) {
         this.budget = l;
+    }
+
+    public void addBudget(long amt) {
+        this.budget += amt;
     }
 
     public String getName() {
