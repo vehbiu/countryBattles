@@ -25,7 +25,16 @@ public final class Country {
     }
 
     public void attackRoundAgainst(Country against, AttackMethod attackMethod) {
-        Strength strength = getStrength();
+        int armySize = getArmySize();
+        int againstArmySize = against.getArmySize();
+        double attackPower = AttackMethod.getAttackPower(attackMethod);
+        if (getStrength().ordinal() > against.getStrength().ordinal()) {
+            attackPower += 0.1;
+        }
+        System.out.println("Attack Power: " + attackPower);
+        int attackAmount = (int) (armySize * attackPower);
+        against.setArmySize((int) (againstArmySize * (1 - attackPower)));
+        rmvArmySize(attackAmount);
     }
 
     public Strength getStrength() {
@@ -35,25 +44,34 @@ public final class Country {
     public int getArmySize() {
         return armySize;
     }
-
     public void setArmySize(int armySize) {
         this.armySize = armySize;
+    }
+    public void rmvArmySize(int armySize) {
+        this.armySize -= armySize;
     }
 
     public long getBudget() {
         return budget;
+    }
+    public void setBudget(long l) {
+        this.budget = l;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setBudget(long l) {
-        this.budget = l;
-    }
 
     public ArrayList<OwnedPowerUp> getPowerUps() {
         return powerUps;
+    }
+    public void rmvPowerup(OwnedPowerUp ownedPowerUp) {
+        if (ownedPowerUp.getAmount() == 1) {
+            powerUps.remove(ownedPowerUp);
+            return;
+        }
+        ownedPowerUp.rmvAmount(1);
     }
 
     public JSONArray getPowerUpsAsJson() {

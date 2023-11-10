@@ -4,12 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/ArrayUtil.java" afterDir="false" />
+    <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="some">
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/AttackMethod.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/AttackMethod.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/OwnedPowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/OwnedPowerUp.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/DeleteRandomPowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/DeleteRandomPowerUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/DelRandPowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/DelRandPowerUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/state.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/state.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,6 +32,20 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="UPDATE_TYPE" value="REBASE" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "vehbiu"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings">
+    <option name="selectedUrlAndAccountId">
+      <UrlAndAccount>
+        <option name="accountId" value="28be85dd-7a15-45fa-bbac-9a470a430e7f" />
+        <option name="url" value="https://github.com/vehbiu/countryBattles.git" />
+      </UrlAndAccount>
+    </option>
   </component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
@@ -116,8 +134,17 @@
       <workItem from="1699380985842" duration="1242000" />
       <workItem from="1699462833423" duration="2851000" />
       <workItem from="1699549239405" duration="2915000" />
-      <workItem from="1699582429619" duration="1236000" />
+      <workItem from="1699582429619" duration="3941000" />
     </task>
+    <task id="LOCAL-00001" summary="some">
+      <option name="closed" value="true" />
+      <created>1699583929966</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1699583929966</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -133,6 +160,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="some" />
+    <option name="LAST_COMMIT_MESSAGE" value="some" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

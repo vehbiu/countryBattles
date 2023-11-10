@@ -19,6 +19,7 @@ public class DeleteRandomPowerUp extends PowerUp {
         OwnedPowerUp selected = ArrayUtil.getRandom(powerups);
         if (selected == null) return;
         powerups.remove(selected);
-//        if (selected.getAmount() == 1)
+        if (selected.getAmount() == 1) powerups.remove(selected);
+        else selected.rmvAmount(1);
     }
 }

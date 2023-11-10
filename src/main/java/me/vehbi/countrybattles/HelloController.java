@@ -157,6 +157,7 @@ public class HelloController {
         powerupsOwnedList.getItems().clear();
         powerupsOwnedList.getItems().addAll(selectedCountry.getPowerUps());
 
+        fightableCountriesList.getItems().clear();
         Countries.getCountries().forEach(country -> {
             if (!Objects.equals(country, selectedCountry)) fightableCountriesList.getItems().add(country);
         });
@@ -244,6 +245,33 @@ public class HelloController {
 
     @FXML
     private void runNextRound() {
+if (fightingAgainst == null) {
+            NotifUtil.showError("You have not selected a country to fight against!");
+            return;
+        }
+        if (!NotifUtil.showConfirm("Are you sure you want to fight against " + fightingAgainst.getName() + "?")) return;
+        selectedCountry.attackRoundAgainst(fightingAgainst, fightAttackMethod.getSelectionModel().getSelectedItem());
+        if (selectedCountry.getArmySize() <= 0) {
+            System.out.println("New army size: " + selectedCountry.getArmySize());
+            NotifUtil.showError("You have lost the fight! You have lost all your army!");
+            tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+            currFightTab.setDisable(true);
+            tabPane.getSelectionModel().select(0);
+            fightingAgainst = null;
+            display();
+            return;
+        }
+        if (fightingAgainst.getArmySize() <= 0) {
+            NotifUtil.showSuccess("You have won the fight! You have gained " + fightingAgainst.getBudget() + " cash!");
+            selectedCountry.setBudget(selectedCountry.getBudget() + fightingAgainst.getBudget());
+            tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+            currFightTab.setDisable(true);
+            tabPane.getSelectionModel().select(0);
+            fightingAgainst = null;
+            display();
+            return;
+        }
+        display();
     }
 
     @FXML
@@ -268,7 +296,7 @@ public class HelloController {
         }
         if (!NotifUtil.showConfirm("Are you sure you want to use " + powerUp.getPowerUp().getName() + "?")) return;
         powerUp.getPowerUp().execute(fightingAgainst);
-        selectedCountry.getPowerUps().remove(powerUp);
+        selectedCountry.rmvPowerup(powerUp);
         NotifUtil.showInfo("You have used " + powerUp.getPowerUp().getName() + "!");
         display();
     }
