@@ -73,6 +73,11 @@ public class HelloController {
             cCountry.setArmySize(country.getInt("armySize"));
             cCountry.setBudget(country.getLong("budget"));
             cCountry.setPowerUps(country.getJSONArray("powerups"));
+            country.getJSONArray("foughtAgainst").forEach(foughtAgainst -> {
+                Country country1 = Countries.getCountry((String) foughtAgainst);
+                if (country1 == null) return;
+                cCountry.addFoughtAgainst(country1);
+            });
         });
         this.selectedCountry = Countries.getCountry(selectedCountry);
         if (tabPane.getTabs().get(0).getText().toLowerCase().contains("pick")) {
@@ -159,7 +164,7 @@ public class HelloController {
 
         fightableCountriesList.getItems().clear();
         Countries.getCountries().forEach(country -> {
-            if (!Objects.equals(country, selectedCountry)) fightableCountriesList.getItems().add(country);
+            if (!Objects.equals(country, selectedCountry) && !selectedCountry.foughtAgainst(country)) fightableCountriesList.getItems().add(country);
         });
 
         if (fightingAgainst != null) {
@@ -237,6 +242,12 @@ public class HelloController {
             return;
         }
         if (!NotifUtil.showConfirm("Are you sure you want to fight against " + fightingAgainst.getName() + "?")) return;
+
+        /* Give Random PowerUps to fightingAgainst */
+        for (int i = 0; i < 3; i++)
+            Shop.getRandomShopItem().execute(fightingAgainst);
+
+        selectedCountry.addFoughtAgainst(fightingAgainst);
         tabPane.getTabs().forEach(tab -> tab.setDisable(true));
         currFightTab.setDisable(false);
         tabPane.getSelectionModel().select(currFightTab);
@@ -251,24 +262,26 @@ public class HelloController {
         }
         if (!NotifUtil.showConfirm("Are you sure you want to fight against " + fightingAgainst.getName() + "?")) return;
         selectedCountry.attackRoundAgainst(fightingAgainst, fightAttackMethod.getSelectionModel().getSelectedItem());
-        if (selectedCountry.getArmySize() <= 50) {
-            selectedCountry.setArmySize(0);
-            System.out.println("New army size: " + selectedCountry.getArmySize());
-            NotifUtil.showError("You have lost the fight! You have lost all your army!");
-            tabPane.getTabs().forEach(tab -> tab.setDisable(false));
-            currFightTab.setDisable(true);
-            tabPane.getSelectionModel().select(0);
-            fightingAgainst = null;
-        }
-        if (fightingAgainst.getArmySize() <= 50) {
-            fightingAgainst.setArmySize(0);
-            NotifUtil.showSuccess("You have won the fight! You have gained $" + NumberUtil.formatNumber(fightingAgainst.getBudget()));
-            selectedCountry.addBudget(fightingAgainst.getBudget());
-            fightingAgainst.setBudget(0);
-            tabPane.getTabs().forEach(tab -> tab.setDisable(false));
-            currFightTab.setDisable(true);
-            tabPane.getSelectionModel().select(0);
-            fightingAgainst = null;
+        Country[] countries = new Country[]{selectedCountry, fightingAgainst};
+        for (Country country : countries) {
+            if (country.getArmySize() <= 500) {
+                System.out.println("New army size: " + country.getArmySize());
+                if (country == selectedCountry) {
+                    NotifUtil.showError("You have lost the fight! You have lost all your army!");
+                } else {
+                    NotifUtil.showSuccess("You have won the fight! You have gained $" + NumberUtil.formatNumber(country.getBudget()) + " along with " + NumberUtil.formatNumber(country.getArmySize()) + " soldiers!");
+                    selectedCountry.addBudget(country.getBudget());
+                    selectedCountry.addArmySize(country.getArmySize());
+                    country.setBudget(0);
+                }
+                country.setArmySize(0);
+                tabPane.getTabs().forEach(tab -> tab.setDisable(false));
+                currFightTab.setDisable(true);
+                tabPane.getSelectionModel().select(0);
+                fightingAgainst = null;
+                return;
+            }
+
         }
         display();
     }

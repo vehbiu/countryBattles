@@ -17,14 +17,7 @@ public class GameState {
 
     public JSONObject toJSON() {
         ArrayList<JSONObject> c = new ArrayList<>();
-        for (Country country : countries) {
-            c.add(new JSONObject() {{
-                put("name", country.getName());
-                put("armySize", country.getArmySize());
-                put("budget", country.getBudget());
-                put("powerups", country.getPowerUpsAsJson());
-            }});
-        }
+        countries.forEach(country -> c.add(country.toJson()));
         return new JSONObject() {{
             put("selected", selectedCountry.getName());
             put("countries", c);
