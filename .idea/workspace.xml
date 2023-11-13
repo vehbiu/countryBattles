@@ -4,11 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="">
+    <list default="true" id="79adfc88-1133-44e0-a53d-de36febce44a" name="Changes" comment="Changes">
+      <changelist_data name="Vehbi" email="126095007+vehbiu@users.noreply.github.com" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/HelloController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/country/Country.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/AtomicBomb.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/AtomicBomb.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/DeleteRandomPowerUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/DeleteRandomPowerUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/RandomDamage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/powerup/impl/RandomDamage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/Shop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/Shop.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/RDamage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/shop/impl/RDamage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/state/GameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/me/vehbi/countrybattles/util/state/GameState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/me/vehbi/countrybattles/hello-view.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/state.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/state.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,7 +33,14 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="PREVIOUS_COMMIT_AUTHORS">
+      <list>
+        <option value="Vehbi &lt;126095007+vehbiu@users.noreply.github.com&gt;" />
+      </list>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="SET_USER_NAME_GLOBALLY" value="false" />
+    <option name="SIGN_OFF_COMMIT" value="true" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
@@ -55,7 +70,7 @@
     &quot;project.structure.last.edited&quot;: &quot;Problems&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.43645084&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;debugger.hotswap&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -108,15 +123,38 @@
       <workItem from="1699462833423" duration="2851000" />
       <workItem from="1699549239405" duration="2915000" />
       <workItem from="1699637069161" duration="2686000" />
+      <workItem from="1699848806379" duration="1103000" />
+      <workItem from="1699849964931" duration="260000" />
+      <workItem from="1699850405470" duration="139000" />
+      <workItem from="1699850791630" duration="2406000" />
     </task>
+    <task id="LOCAL-00001" summary="Fixes">
+      <option name="closed" value="true" />
+      <created>1699852920759</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1699852920759</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
+    <option name="OPEN_GENERIC_TABS">
+      <map>
+        <entry key="22f1e0fe-7afa-4ac6-91ff-34da54ad4351" value="TOOL_WINDOW" />
+      </map>
+    </option>
     <option name="TAB_STATES">
       <map>
+        <entry key="22f1e0fe-7afa-4ac6-91ff-34da54ad4351">
+          <value>
+            <State />
+          </value>
+        </entry>
         <entry key="MAIN">
           <value>
             <State />
@@ -124,6 +162,11 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Fixes" />
+    <MESSAGE value="Changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changes" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

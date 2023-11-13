@@ -142,7 +142,7 @@
                         <Button mnemonicParsing="false" onMouseClicked="#runStartFight" prefWidth="116.0" text="Start Fight" />
                      </children>
                   </Group>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Please select a country to battle with!" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Please select a country to battle with! You cannot battle a country twice!" />
                </children>
             </VBox>
          </content>

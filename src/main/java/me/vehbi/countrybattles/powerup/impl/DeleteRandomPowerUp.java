@@ -4,6 +4,7 @@ import me.vehbi.countrybattles.country.Country;
 import me.vehbi.countrybattles.country.OwnedPowerUp;
 import me.vehbi.countrybattles.powerup.PowerUp;
 import me.vehbi.countrybattles.util.ArrayUtil;
+import me.vehbi.countrybattles.util.NotifUtil;
 
 import java.util.ArrayList;
 
@@ -21,5 +22,6 @@ public class DeleteRandomPowerUp extends PowerUp {
         powerups.remove(selected);
         if (selected.getAmount() == 1) powerups.remove(selected);
         else selected.rmvAmount(1);
+//        NotifUtil.showMsgDialog(against.getName() + " has lost a " + selected.getPowerUp().getName() + " powerup.", "Delete Random PowerUp", 0);
     }
 }
