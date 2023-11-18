@@ -86,7 +86,6 @@ public class HelloController {
         }
         currFightTab.setDisable(true);
         tabPane.getTabs().get(0).setText("Your country - " + selectedCountry);
-//        NotifUtil.showInfo("Loaded saved game!");
         display();
     }
 
